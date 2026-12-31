@@ -1,0 +1,2590 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roket Hijaiyah — Petualangan 29 Huruf di Tata Surya</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='50'>🚀</text></svg>">
+<meta name="description" content="Permainan interaktif belajar 29 huruf hijaiyah bertema tata surya untuk anak-anak: 3 tingkat usia, 2 urutan belajar, perencana kuis cerdas, tulis huruf, observatorium huruf, mode mengajar, dan pojok orang tua.">
+<style>
+*{box-sizing:border-box}
+:root{
+  --gold:#ffd65a;
+  --gold-dark:#d9a621;
+  --cyan:#5ef2ff;
+  --navy:#07061e;
+  --navy-card:rgba(16,14,48,.72);
+  --glass:rgba(255,255,255,.08);
+  --purple:#7c6cff;
+  --teal:#2ec4b6;
+  --green:#72e39a;
+  --red:#ff8a8a;
+  --ink:#17123d;
+  --muted:#cbd4ff;
+  --border:rgba(140,210,255,.22);
+}
+html,body{margin:0;min-height:100vh}
+body{
+  background:radial-gradient(circle at 50% 0,#2d1f68,#07061e 72%);
+  color:#fff;
+  font:17px/1.45 "Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+body.calm *,body.calm *::before,body.calm *::after{
+  animation:none !important;
+  transition:none !important;
+}
+.ar{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",serif}
+main{max-width:900px;margin:auto;padding:14px 16px 46px;position:relative;z-index:2}
+h1{
+  margin:8px 0 4px;
+  font-size:clamp(1.85rem,4.4vw,2.65rem);
+  letter-spacing:.6px;
+  background:linear-gradient(180deg,#fff6c2 0%,#ffd65a 55%,#ffad33 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 14px rgba(255,214,90,.32));
+}
+h2{margin:6px 0;color:var(--gold);letter-spacing:.3px}
+h3{margin:0 0 6px;color:#fff}
+
+/* Nebula, Starfield, Shooting Stars & Planet Atmosphere */
+#nebula-bg{
+  position:fixed;inset:-10%;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(45vmax 35vmax at 16% 22%,rgba(124,108,255,.26),transparent 65%),
+    radial-gradient(40vmax 30vmax at 84% 18%,rgba(46,196,182,.22),transparent 65%),
+    radial-gradient(38vmax 28vmax at 72% 78%,rgba(255,112,166,.16),transparent 65%),
+    radial-gradient(32vmax 24vmax at 22% 82%,rgba(94,242,255,.14),transparent 65%);
+  animation:nebulaDrift 22s ease-in-out infinite alternate;
+}
+@keyframes nebulaDrift{
+  from{transform:scale(1) translate3d(0,0,0)}
+  to{transform:scale(1.06) translate3d(-1.5%,1%,0)}
+}
+#bintang-bg{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 80%,transparent),
+    radial-gradient(1.5px 1.5px at 28% 72%,#fffc 80%,transparent),
+    radial-gradient(2px 2px at 44% 12%,#ffd65acc 80%,transparent),
+    radial-gradient(1.5px 1.5px at 66% 36%,#fff 80%,transparent),
+    radial-gradient(2.5px 2.5px at 82% 20%,#bde0fe 80%,transparent),
+    radial-gradient(1.5px 1.5px at 90% 64%,#fffc 80%,transparent),
+    radial-gradient(2px 2px at 18% 48%,#ffd65aaa 80%,transparent),
+    radial-gradient(1.5px 1.5px at 56% 80%,#fff 80%,transparent),
+    radial-gradient(2px 2px at 74% 86%,#fffb 80%,transparent),
+    radial-gradient(1.5px 1.5px at 8% 88%,#bde0fe 80%,transparent),
+    radial-gradient(1.5px 1.5px at 36% 30%,#5ef2ff 80%,transparent),
+    radial-gradient(1px 1px at 52% 24%,#fff 80%,transparent),
+    radial-gradient(1.5px 1.5px at 77% 52%,#ffd65a 80%,transparent),
+    radial-gradient(1px 1px at 62% 62%,#fff 80%,transparent),
+    radial-gradient(1px 1px at 24% 92%,#5ef2ff 80%,transparent);
+  opacity:.9;
+  animation:kelip 4.2s ease-in-out infinite alternate;
+}
+.shooting-star{
+  position:fixed;top:-10px;width:110px;height:2px;z-index:-2;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(94,242,255,.95),#fff);
+  border-radius:999px;opacity:0;
+  transform:rotate(-28deg);
+  animation:jatuhBintang 9s linear infinite;
+}
+.shooting-star.s1{left:18%;animation-delay:1.5s}
+.shooting-star.s2{left:64%;animation-delay:5.2s;width:85px}
+.shooting-star.s3{left:88%;animation-delay:8.1s;width:130px}
+@keyframes jatuhBintang{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}
+  4%{opacity:.9}
+  16%{opacity:0;transform:translate3d(-340px,190px,0) rotate(-28deg)}
+  100%{opacity:0;transform:translate3d(-340px,190px,0) rotate(-28deg)}
+}
+@keyframes kelip{from{opacity:.55}to{opacity:1}}
+#dunia{
+  position:fixed;z-index:-1;left:50%;bottom:-70vmax;width:100vmax;height:100vmax;
+  transform:translateX(-50%);border-radius:50%;opacity:.82;pointer-events:none;
+  box-shadow:
+    0 0 110px rgba(94,242,255,.28),
+    0 0 42px rgba(255,255,255,.18),
+    0 20px 120px rgba(7,6,30,.75) inset;
+}
+#dunia.cincin::after{
+  content:'';position:absolute;inset:-4% -18% auto -18%;height:30%;
+  border:14px solid #f4dfb2b8;border-radius:50%;transform:rotate(-6deg);
+  box-shadow:0 0 24px rgba(255,214,90,.28);
+}
+
+/* Top bar (Futuristic Cockpit HUD) */
+.topbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px;margin-bottom:12px;padding:8px 12px;border-radius:999px;
+  background:rgba(15,14,44,.62);border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.topbar-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(94,242,255,.1);border:1px solid rgba(94,242,255,.28);
+  font-size:13px;font-weight:700;color:#e6faff;
+}
+.chip .tag{
+  background:var(--purple);color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;
+}
+.chip--gold{background:rgba(255,214,90,.16);border-color:rgba(255,214,90,.48);color:var(--gold)}
+
+/* Buttons */
+.grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:14px 0}
+button{
+  font:inherit;cursor:pointer;border:0;border-radius:18px;padding:11px 18px;margin:2px;
+  background:linear-gradient(180deg,#ffe07d,#ffc63b);color:var(--ink);font-weight:800;
+  box-shadow:0 4px 0 #8a5e00,0 6px 18px rgba(255,214,90,.22);
+  transition:transform .14s,box-shadow .14s,opacity .14s,filter .14s;
+}
+button:hover:enabled{transform:translateY(-2px) scale(1.03);filter:brightness(1.05)}
+button:active:enabled{transform:translateY(1px);box-shadow:0 2px 0 #8a5e00}
+button:disabled{opacity:.42;cursor:default}
+.btn-pill{
+  padding:8px 14px;border-radius:999px;font-size:14px;
+  background:rgba(255,255,255,.1);color:#eef4ff;border:1px solid var(--border);
+  box-shadow:0 2px 10px rgba(0,0,0,.22);backdrop-filter:blur(6px);
+}
+.btn-pill:hover:enabled{background:rgba(94,242,255,.18);border-color:rgba(94,242,255,.5)}
+.btn-pill.aktif{
+  background:linear-gradient(180deg,#64f0e3,#26b9ab);color:#062026;border-color:transparent;
+  box-shadow:0 0 18px rgba(46,196,182,.45);
+}
+.btn-teal{
+  background:linear-gradient(180deg,#64f0e3,#26b9ab);color:#062026;
+  box-shadow:0 4px 0 #136d64,0 6px 18px rgba(46,196,182,.28);
+}
+.btn-purple{
+  background:linear-gradient(180deg,#968aff,#6c5ce7);color:#fff;
+  box-shadow:0 4px 0 #3f31a8,0 6px 18px rgba(108,92,231,.3);
+}
+.btn-danger{background:linear-gradient(180deg,#ff6f7f,#d63c4d);color:#fff;box-shadow:0 4px 0 #7a1c27}
+.btn-icon{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+
+/* Solar System Orbit Map */
+.orbit-map{
+  position:relative;margin:18px auto 12px;padding:18px 12px;
+  border-radius:32px;
+  background:rgba(12,11,38,.42);
+  border:1px solid rgba(140,210,255,.18);
+  backdrop-filter:blur(6px);
+  overflow:hidden;
+}
+.orbit-map::before{
+  content:'';position:absolute;inset:14% 5%;
+  border:2px dashed rgba(94,242,255,.22);border-radius:50%;
+  pointer-events:none;
+}
+.orbit-grid{
+  display:flex;flex-wrap:wrap;gap:18px 16px;justify-content:center;
+  position:relative;z-index:1;
+}
+.planet-slot{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  padding-top:16px;
+}
+.roket-pin{
+  position:absolute;top:-6px;font-size:24px;z-index:3;pointer-events:none;
+  filter:drop-shadow(0 0 8px rgba(255,214,90,.85));
+  animation:naik 1.8s ease-in-out infinite;
+}
+.planet{
+  width:146px;min-height:146px;border-radius:50%;color:#fff;padding:10px 8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-shadow:0 1px 4px #000,0 0 8px #000;
+  border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 4px rgba(94,242,255,.08),inset -10px -12px 24px rgba(0,0,0,.38);
+  position:relative;
+}
+.planet::before{
+  content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.32),transparent 42%);
+}
+.planet .pl-name{font-size:15px;font-weight:800}
+.planet .pl-type{
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:rgba(7,6,30,.72);color:#ffe9a3;border:1px solid rgba(255,214,90,.3);
+  letter-spacing:.2px;
+}
+.planet .pl-glyphs{font-size:17px;line-height:1.1;direction:rtl;color:#fff}
+.planet .pl-stars{font-size:15px;color:#ffd65a;letter-spacing:1px}
+.planet.sekarang{
+  border-color:var(--gold);
+  box-shadow:0 0 0 5px rgba(255,214,90,.35),0 0 32px rgba(255,214,90,.55),inset -10px -12px 24px rgba(0,0,0,.3);
+  animation:orbitPulse 2.4s ease-in-out infinite;
+}
+@keyframes orbitPulse{
+  50%{box-shadow:0 0 0 9px rgba(94,242,255,.22),0 0 40px rgba(255,214,90,.7),inset -10px -12px 24px rgba(0,0,0,.3)}
+}
+
+/* Letters & Cards */
+.huruf{
+  width:130px;height:142px;
+  background:linear-gradient(180deg,#ffffff 0%,#eef5ff 100%);
+  color:var(--ink);
+  font-size:66px;line-height:1.08;display:inline-flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  border:2px solid rgba(94,242,255,.45);
+  box-shadow:0 6px 0 rgba(12,10,42,.55),0 10px 22px rgba(0,0,0,.28);
+}
+.huruf-lesson{width:158px;height:172px;font-size:88px}
+.huruf small{font-size:14px;font-weight:700;color:#4a4468;margin-top:2px}
+.nama{font-size:24px}
+.tutup{
+  background:linear-gradient(160deg,#8b7bff,#5240cf);color:#fff;font-size:44px;
+  border-color:rgba(94,242,255,.42);
+}
+.benar{background:linear-gradient(180deg,#8ef0b0,#4ad97f) !important;color:var(--ink) !important;border-color:#fff !important}
+.salah{background:linear-gradient(180deg,#ffadad,#ff7070) !important;color:var(--ink) !important;animation:goyang .3s 2}
+.kedip{animation:kedip .55s 4;background:var(--green) !important;color:var(--ink) !important}
+.glow{box-shadow:0 0 0 5px #ffd65a,0 0 32px #ffd65a !important;animation:nyala 1s ease-in-out infinite alternate}
+@keyframes nyala{from{box-shadow:0 0 0 3px #ffd65a,0 0 14px #ffd65a}to{box-shadow:0 0 0 7px #ffd65a,0 0 36px #ffd65a}}
+@keyframes kedip{50%{transform:scale(1.1);box-shadow:0 0 30px #ffd65a}}
+.besar{width:42vw;max-width:240px;height:240px;font-size:122px}
+
+/* Hologram Bip & Radio Comms Deck */
+.bip-deck{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:10px auto 14px;max-width:600px;
+}
+.bip-halo{
+  position:relative;flex:0 0 auto;width:74px;height:74px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(94,242,255,.28),rgba(124,108,255,.14) 70%);
+  border:2px solid rgba(94,242,255,.65);
+  box-shadow:0 0 22px rgba(94,242,255,.32);
+  cursor:pointer;
+}
+.bip-halo::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px dashed rgba(255,214,90,.55);
+  animation:putarOrbit 14s linear infinite;
+  pointer-events:none;
+}
+@keyframes putarOrbit{to{transform:rotate(360deg)}}
+.robot{font-size:44px;display:inline-block;animation:naik 2.2s infinite ease-in-out;user-select:none}
+.robot.sorak{animation:loncat .45s ease-in-out 2}
+@keyframes naik{50%{transform:translateY(-6px)}}
+@keyframes loncat{50%{transform:translateY(-14px) scale(1.12)}}
+@keyframes goyang{50%{transform:translateX(8px)}}
+.balon{
+  flex:1;text-align:left;
+  background:rgba(20,24,62,.82);color:#f2f8ff;
+  border:1.5px solid rgba(94,242,255,.45);
+  border-radius:20px 20px 20px 6px;
+  padding:12px 16px;font-weight:700;font-size:15.5px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Radar / Navigation Progress Panel */
+.hud-flight{
+  background:rgba(12,15,44,.72);
+  border:1px solid rgba(94,242,255,.32);
+  border-radius:22px;padding:12px 18px 8px;
+  margin:8px auto 12px;max-width:600px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.progress-bar{
+  height:10px;border-radius:999px;background:rgba(255,255,255,.12);
+  overflow:hidden;margin:0 auto 6px;
+  border:1px solid rgba(94,242,255,.22);
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--teal),var(--gold));
+  box-shadow:0 0 12px rgba(94,242,255,.65);
+  transition:width .35s;
+}
+.lintasan{position:relative;height:48px;margin:2px 24px;border-bottom:3px dashed rgba(94,242,255,.45);font-size:32px}
+.lintasan span{position:absolute;bottom:2px;transition:left .7s;transform:translateX(-50%);filter:drop-shadow(0 0 8px rgba(255,214,90,.55))}
+
+/* Canvas */
+canvas{
+  background:#fff;border-radius:24px;touch-action:none;max-width:100%;
+  border:3px solid rgba(94,242,255,.55);
+  box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 24px rgba(94,242,255,.18);
+}
+
+/* Confetti */
+.hujan{position:fixed;top:-30px;font-size:28px;pointer-events:none;z-index:20;animation:jatuh 2.5s linear forwards}
+@keyframes jatuh{to{top:105vh;transform:rotate(360deg)}}
+
+/* Panel / Glass Cards */
+.panel{
+  background:var(--navy-card);border:1px solid var(--border);border-radius:26px;
+  padding:20px;margin:12px auto;max-width:780px;backdrop-filter:blur(10px);
+  box-shadow:0 12px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.stats-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.stat-pill{
+  background:rgba(255,255,255,.08);border:1px solid rgba(94,242,255,.28);border-radius:16px;
+  padding:10px 16px;min-width:132px;
+}
+.stat-pill strong{display:block;font-size:22px;color:var(--gold)}
+.stat-pill span{font-size:12px;color:var(--muted)}
+
+/* Galaxy Observatory Grid (29 letters) + 5-Segment Energy Bar */
+.galaksi-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
+  gap:10px;margin-top:12px;direction:rtl;
+}
+.plot-card{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:10px 6px 12px;border-radius:18px;
+  background:rgba(255,255,255,.07);
+  color:#fff;border:1.5px solid var(--border);direction:ltr;
+  box-shadow:0 4px 12px rgba(0,0,0,.24);
+}
+.plot-card.tumbuh{background:rgba(46,196,182,.18);border-color:rgba(94,242,255,.55)}
+.plot-card.kuasai{background:rgba(255,214,90,.16);border-color:rgba(255,214,90,.75);box-shadow:0 0 18px rgba(255,214,90,.2)}
+.plot-glyph{
+  font-size:42px;line-height:1.45;min-height:68px;padding-bottom:6px;
+  display:flex;align-items:center;justify-content:center;direction:rtl;
+}
+.plot-name{font-size:13px;font-weight:800}
+.plot-lvl{font-size:10.5px;color:var(--muted)}
+.energy-bar{display:flex;gap:3px;margin-top:3px}
+.energy-bar i{
+  display:block;width:12px;height:5px;border-radius:3px;
+  background:rgba(255,255,255,.16);
+}
+.energy-bar i.on{background:var(--cyan);box-shadow:0 0 6px rgba(94,242,255,.7)}
+.energy-bar i.master{background:var(--gold);box-shadow:0 0 6px rgba(255,214,90,.7)}
+
+/* Kenalan cards */
+.meet-card{
+  width:160px;min-height:224px;padding:14px 10px 14px;border-radius:20px;
+  background:linear-gradient(180deg,#ffffff,#eef6ff);
+  color:var(--ink);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;gap:6px;
+  direction:ltr;
+  border:3px solid rgba(94,242,255,.4);
+  box-shadow:0 6px 0 rgba(12,10,42,.5),0 10px 22px rgba(0,0,0,.28);
+}
+.meet-card.sudah{border-color:var(--green);background:linear-gradient(180deg,#f3fff8,#defbe8)}
+.meet-glyph{
+  font-size:60px;line-height:1.5;min-height:98px;padding-bottom:10px;
+  display:flex;align-items:center;justify-content:center;direction:rtl;
+}
+.meet-name{font-size:18px;font-weight:800;margin-top:2px}
+.meet-tip{font-size:12px;line-height:1.3;color:#4a4468}
+.meet-check{font-size:11px;font-weight:800;color:#2c7a4b}
+
+/* Backup box */
+.backup-box{
+  background:rgba(0,0,0,.42);border:1px dashed rgba(94,242,255,.55);
+  border-radius:14px;padding:10px 12px;margin:10px 0;
+  font-family:ui-monospace,monospace;font-size:13px;word-break:break-all;color:#b8f9ff;
+}
+
+/* Modal (Pojok Orang Tua) */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(7,6,26,.8);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-panel{
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  background:rgba(24,18,62,.95);color:#fff;border:1px solid rgba(94,242,255,.32);
+  border-radius:24px;padding:20px;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.modal-head h2{margin:0;font-size:20px}
+.section-block{border-top:1px solid rgba(255,255,255,.14);margin-top:14px;padding-top:12px}
+.section-block p{margin:4px 0 8px;font-size:13.5px;color:#d6d8f5}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toggle-pill{
+  padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:700;
+  background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);
+  box-shadow:none;
+}
+.toggle-pill.aktif{background:var(--gold);color:var(--ink);border-color:transparent}
+.slider-row{
+  display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:10px;
+  font-size:14px;margin:8px 0;
+}
+.slider-row input[type=range]{width:100%;accent-color:var(--gold)}
+.field-input{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(94,242,255,.35);
+  background:rgba(0,0,0,.32);color:#fff;font:inherit;font-size:15px;
+}
+.row-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.alert-note{
+  margin-top:8px;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;
+  background:rgba(255,214,90,.16);color:#ffe9a3;border:1px solid rgba(255,214,90,.35);
+}
+
+/* Lesson badge & Toast */
+.lesson-badge{
+  position:fixed;top:10px;left:10px;z-index:40;
+  background:var(--teal);color:#0b1c26;font-size:12px;font-weight:900;
+  padding:5px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;
+  background:#fff;color:var(--ink);font-size:14px;font-weight:800;
+  padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.toast[hidden],.lesson-badge[hidden]{display:none}
+.star-on{color:var(--gold)}
+.star-off{color:rgba(255,255,255,.25)}
+
+.site-footer{
+  position:relative;z-index:2;
+  margin:12px auto 24px;padding:8px 16px;max-width:900px;
+  font-size:12.5px;color:rgba(203,212,255,.78);letter-spacing:.2px;
+}
+.site-footer a{color:var(--cyan);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+
+@media(max-width:520px){
+  .topbar{border-radius:20px;justify-content:center}
+  .bip-deck{gap:10px}
+  .bip-halo{width:62px;height:62px}
+  .robot{font-size:36px}
+  .balon{font-size:14.5px;padding:10px 12px}
+  .planet{width:128px;min-height:128px}
+  .huruf{width:104px;height:118px;font-size:56px}
+  .huruf-lesson{width:132px;height:146px;font-size:74px}
+  .slider-row{grid-template-columns:108px 1fr 44px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="nebula-bg" aria-hidden="true"></div>
+<div id="bintang-bg" aria-hidden="true"></div>
+<div class="shooting-star s1" aria-hidden="true"></div>
+<div class="shooting-star s2" aria-hidden="true"></div>
+<div class="shooting-star s3" aria-hidden="true"></div>
+<div id="dunia" aria-hidden="true"></div>
+<div id="lesson-badge" class="lesson-badge" hidden>Mode Mengajar</div>
+<main id="app" aria-label="Roket Hijaiyah"></main>
+<footer class="site-footer">
+  © 2026 EduGame by GBU-Project. Licensed under the <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener noreferrer">MIT License</a>.
+</footer>
+<div id="dialog-root" class="modal-backdrop" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ======================== KONSTANTA & DATA 29 HURUF ======================== */
+const GAME_SETTINGS = Object.freeze({
+  quizRounds: 8,
+  reviewRounds: 10,
+  choicesEarly: 3,
+  choicesLate: 4,
+  minReviewShare: 0.4,
+  maxExtraRounds: 4,
+  strength: Object.freeze({ min: 1, max: 5, start: 1, learnedAt: 3 }),
+  stars: Object.freeze({ two: 0.6, three: 0.85 }),
+  glowAfterMisses: 2,
+  praise: Object.freeze({ every: 3, runAt: 5 }),
+  nextRoundDelayMs: 950,
+  newRoundTapGuardMs: 250,
+  listenAgainAfterMs: 8500,
+});
+
+// 29 Huruf Hijaiyah (28 huruf utama + Hamzah ء)
+const LETTERS = Object.freeze([
+  { slug:'alif',  glyph:'ا', name:'Alif',     speech:'أَلِف', tip:'Tegak lurus seperti tongkat.' },
+  { slug:'baa',   glyph:'ب', name:'Ba',       speech:'بَاء',  tip:'Perahu, satu titik di bawah.' },
+  { slug:'taa',   glyph:'ت', name:'Ta',       speech:'تَاء',  tip:'Perahu, dua titik di atas.' },
+  { slug:'thaa',  glyph:'ث', name:'Tsa',      speech:'ثَاء',  tip:'Perahu, tiga titik di atas.' },
+  { slug:'jeem',  glyph:'ج', name:'Jim',      speech:'جِيم',  tip:'Satu titik di dalam perut.' },
+  { slug:'hhaa',  glyph:'ح', name:'Ḥa',       speech:'حَاء',  tip:'Seperti Jim, polos tanpa titik.' },
+  { slug:'khaa',  glyph:'خ', name:'Kha',      speech:'خَاء',  tip:'Satu titik di atas kepala.' },
+  { slug:'daal',  glyph:'د', name:'Dal',      speech:'دَال',  tip:'Sudut kecil tanpa titik.' },
+  { slug:'dhaal', glyph:'ذ', name:'Dzal',     speech:'ذَال',  tip:'Seperti Dal, satu titik di atas.' },
+  { slug:'raa',   glyph:'ر', name:'Ra',       speech:'رَاء',  tip:'Meluncur panjang ke bawah.' },
+  { slug:'zaay',  glyph:'ز', name:'Zai',      speech:'زَاي',  tip:'Seperti Ra, satu titik di atas.' },
+  { slug:'seen',  glyph:'س', name:'Sin',      speech:'سِين',  tip:'Tiga gigi kecil tanpa titik.' },
+  { slug:'sheen', glyph:'ش', name:'Syin',     speech:'شِين',  tip:'Gigi dengan tiga titik di atas.' },
+  { slug:'saad',  glyph:'ص', name:'Shad',     speech:'صَاد',  tip:'Kepala lonjong tanpa titik.' },
+  { slug:'daad',  glyph:'ض', name:'Dhad',     speech:'ضَاد',  tip:'Seperti Shad, satu titik di atas.' },
+  { slug:'ttaa',  glyph:'ط', name:'Tha',      speech:'طَاء',  tip:'Lonjong bertiang, tanpa titik.' },
+  { slug:'zzaa',  glyph:'ظ', name:'Zha',      speech:'ظَاء',  tip:'Seperti Tha, satu titik di atas.' },
+  { slug:'ayn',   glyph:'ع', name:'‘Ain',     speech:'عَيْن', tip:'Mulut kecil terbuka, tanpa titik.' },
+  { slug:'ghayn', glyph:'غ', name:'Ghain',    speech:'غَيْن', tip:'Seperti ‘Ain, satu titik di atas.' },
+  { slug:'faa',   glyph:'ف', name:'Fa',       speech:'فَاء',  tip:'Kepala bulat, satu titik di atas.' },
+  { slug:'qaaf',  glyph:'ق', name:'Qaf',      speech:'قَاف',  tip:'Mangkuk dalam, dua titik di atas.' },
+  { slug:'kaaf',  glyph:'ك', name:'Kaf',      speech:'كَاف',  tip:'Bersudut, ada tanda kecil di dalam.' },
+  { slug:'laam',  glyph:'ل', name:'Lam',      speech:'لَام',  tip:'Tiang tinggi dengan kait di bawah.' },
+  { slug:'meem',  glyph:'م', name:'Mim',      speech:'مِيم',  tip:'Bulatan kecil dengan ekor ke bawah.' },
+  { slug:'noon',  glyph:'ن', name:'Nun',      speech:'نُون',  tip:'Mangkuk bundar, satu titik di atas.' },
+  { slug:'haa',   glyph:'ه', name:'Ha Besar', speech:'هَاء',  tip:'Lingkaran lembut dari pangkal tenggorokan.' },
+  { slug:'waaw',  glyph:'و', name:'Wau',      speech:'وَاو',  tip:'Kepala bulat berekor melengkung.' },
+  { slug:'hamza', glyph:'ء', name:'Hamzah',   speech:'هَمْزَة', tip:'Tanda kecil berbunyi hentak ringan.' },
+  { slug:'yaa',   glyph:'ي', name:'Ya',       speech:'يَاء',  tip:'Lekuk lembut, dua titik di bawah.' },
+]);
+
+const LETTER_MAP = Object.freeze(Object.fromEntries(LETTERS.map(l => [l.slug, l])));
+const ALL_SLUGS = Object.freeze(LETTERS.map(l => l.slug));
+
+// Kelompok huruf mirip bentuk/titik (pengecoh Cek Titik)
+const DOT_GROUPS = Object.freeze([
+  ['baa','taa','thaa'],
+  ['jeem','hhaa','khaa'],
+  ['daal','dhaal'],
+  ['raa','zaay'],
+  ['seen','sheen'],
+  ['saad','daad'],
+  ['ttaa','zzaa'],
+  ['ayn','ghayn'],
+  ['faa','qaaf'],
+]);
+
+// Pasangan huruf mirip bunyi (pengecoh Dengar Dulu)
+const SOUND_PAIRS = Object.freeze([
+  ['ayn','alif'],
+  ['qaaf','kaaf'],
+  ['hhaa','haa'],
+  ['saad','seen'],
+  ['ttaa','taa'],
+  ['daad','daal'],
+  ['zzaa','dhaal'],
+  ['hamza','ayn'],
+]);
+
+// Penjaga huruf Muqatta'at agar tidak berurutan tak sengaja pada pilihan kuis
+const MUQATTAAT = Object.freeze([
+  ['alif','laam','meem'],
+  ['alif','laam','meem','saad'],
+  ['alif','laam','raa'],
+  ['alif','laam','meem','raa'],
+  ['kaaf','haa','yaa','ayn','saad'],
+  ['ttaa','haa'],
+  ['ttaa','seen','meem'],
+  ['ttaa','seen'],
+  ['yaa','seen'],
+  ['hhaa','meem'],
+  ['ayn','seen','qaaf'],
+]);
+
+// Data misi Kapten (8–10 tahun): Huruf Tidak Bisa Disambung ke Kiri & Harakat Dasar
+const TIDAK_SAMBUNG = 'ادذرزوء';
+const HARAKAT_DEFS = Object.freeze([
+  { name:'Fathah',  mark:'\u064E', idx:0, desc:'bunyi A (garis di atas)' },
+  { name:'Kasrah',  mark:'\u0650', idx:1, desc:'bunyi I (garis di bawah)' },
+  { name:'Dhammah', mark:'\u064F', idx:2, desc:'bunyi U (tanda melengkung di atas)' },
+]);
+const SYLLABLES = Object.freeze({
+  alif:['A','I','U'],     baa:['Ba','Bi','Bu'],     taa:['Ta','Ti','Tu'],
+  thaa:['Tsa','Tsi','Tsu'], jeem:['Ja','Ji','Ju'],  hhaa:['Ḥa','Ḥi','Ḥu'],
+  khaa:['Kha','Khi','Khu'], daal:['Da','Di','Du'],  dhaal:['Dza','Dzi','Dzu'],
+  raa:['Ra','Ri','Ru'],   zaay:['Za','Zi','Zu'],    seen:['Sa','Si','Su'],
+  sheen:['Sya','Syi','Syu'], saad:['Sha','Shi','Shu'], daad:['Dha','Dhi','Dhu'],
+  ttaa:['Tha','Thi','Thu'], zzaa:['Zha','Zhi','Zhu'], ayn:['‘A','‘I','‘U'],
+  ghayn:['Gha','Ghi','Ghu'], faa:['Fa','Fi','Fu'],  qaaf:['Qa','Qi','Qu'],
+  kaaf:['Ka','Ki','Ku'],  laam:['La','Li','Lu'],    meem:['Ma','Mi','Mu'],
+  noon:['Na','Ni','Nu'],  haa:['Ha','Hi','Hu'],     waaw:['Wa','Wi','Wu'],
+  hamza:['A','I','U'],    yaa:['Ya','Yi','Yu'],
+});
+
+// 7 Planet Tata Surya
+const PL = Object.freeze([
+  ['Merkurius','#3a3540','radial-gradient(circle at 30% 12%,#6f6a66 0 3%,transparent 3%),radial-gradient(circle at 65% 18%,#6f6a66 0 5%,transparent 5%),#a8a29c','Planet paling kecil dan paling dekat dengan Matahari.','Planet yang paling dekat dengan Matahari?'],
+  ['Venus','#6b3f14','linear-gradient(170deg,#ffe2a0,#d98e32,#f6c56b,#b96f22)','Planet paling panas. Awannya sangat tebal.','Planet yang paling panas?'],
+  ['Mars','#5a1d17','radial-gradient(circle at 40% 14%,#8d2f1c 0 6%,transparent 6%),#d2603a','Disebut planet merah karena tanahnya mengandung besi berkarat.','Planet yang disebut planet merah?'],
+  ['Jupiter','#3b2a1d','repeating-linear-gradient(#e9d2b0 0 4%,#b9805a 4% 8%,#f3e6cf 8% 11%,#a5663f 11% 14%)','Planet paling besar. Ada badai raksasa bernama Bintik Merah Besar.','Planet yang paling besar?'],
+  ['Saturnus','#3d3418','repeating-linear-gradient(#ead9a6 0 6%,#c9ad6b 6% 11%)','Terkenal dengan cincinnya yang tersusun dari es dan batu.','Planet yang terkenal dengan cincin indahnya?'],
+  ['Uranus','#0f4a52','linear-gradient(100deg,#bff3f2,#5fc6cf)','Berputar miring, seperti menggelinding.','Planet yang berputar miring seperti menggelinding?'],
+  ['Neptunus','#0d1f66','linear-gradient(165deg,#6f9bff,#2443b8,#3f6ae0)','Planet terjauh dari Matahari, anginnya sangat kencang.','Planet yang paling jauh dari Matahari?'],
+]);
+const BUMI = ['Bumi','#0b1d4a','radial-gradient(circle at 35% 14%,#4caf50 0 9%,transparent 9%),radial-gradient(circle at 68% 20%,#4caf50 0 7%,transparent 7%),#2b7fd4','Bumi adalah rumah kita, ciptaan Allah, dengan banyak air dan udara untuk bernapas.'];
+
+const MISSION_LABELS = Object.freeze({
+  'new': 'Huruf Baru',
+  'spot-the-dots': 'Cek Titik',
+  'listen-first': 'Dengar Dulu',
+  'review': 'Ulasan',
+});
+const MISSION_DESC = Object.freeze({
+  'new': 'Kenali huruf baru dan dengarkan bunyinya.',
+  'spot-the-dots': 'Perhatikan jumlah dan letak titik dengan teliti!',
+  'listen-first': 'Dengarkan baik-baik beda bunyinya!',
+  'review': 'Ulang kembali huruf yang sudah kamu pelajari, terutama yang masih lemah.',
+});
+
+const ORDER_NAMES = Object.freeze({
+  alphabet: 'Urutan Alfabet',
+  book: 'Urutan Bertahap',
+});
+const ORDER_DESCRIPTIONS = Object.freeze({
+  alphabet: 'Dari Alif sampai Ya, dengan Hamzah tepat sebelum Ya.',
+  book: 'Dimulai dari huruf yang mudah diucapkan, lalu bertahap ke huruf yang mirip.',
+});
+
+// Pemetaan 29 huruf ke 7 planet (4,4,4,4,4,4,5) untuk masing-masing urutan
+const PLANET_ORDERS = Object.freeze({
+  alphabet: Object.freeze([
+    { type:'spot-the-dots', slugs:['alif','baa','taa','thaa'] },
+    { type:'spot-the-dots', slugs:['jeem','hhaa','khaa','daal'] },
+    { type:'spot-the-dots', slugs:['dhaal','raa','zaay','seen'] },
+    { type:'listen-first',  slugs:['sheen','saad','daad','ttaa'] },
+    { type:'listen-first',  slugs:['zzaa','ayn','ghayn','faa'] },
+    { type:'listen-first',  slugs:['qaaf','kaaf','laam','meem'] },
+    { type:'new',           slugs:['noon','haa','waaw','hamza','yaa'] },
+  ]),
+  book: Object.freeze([
+    { type:'new',           slugs:['meem','laam','kaaf','alif'] },
+    { type:'new',           slugs:['raa','daal','noon','seen'] },
+    { type:'new',           slugs:['faa','waaw','baa','haa'] },
+    { type:'spot-the-dots', slugs:['jeem','yaa','taa','zaay'] },
+    { type:'listen-first',  slugs:['sheen','ayn','qaaf','khaa'] },
+    { type:'spot-the-dots', slugs:['hhaa','dhaal','thaa','ghayn'] },
+    { type:'listen-first',  slugs:['saad','ttaa','daad','zzaa','hamza'] },
+  ]),
+});
+
+const PRAISE_LINES = Object.freeze([
+  'Masya Allah, hebat!',
+  'Pintar sekali!',
+  'Bagus banget!',
+  'Luar biasa!',
+  'Tepat sekali!',
+  'Teruskan, kapten cilik!',
+]);
+const FINISH_LINES = Object.freeze([
+  'Alhamdulillah, planet ini berhasil kamu jelajahi!',
+  'Keren sekali, bintang baru bersinar terang!',
+  'Hebat! Galaksi hurufmu makin bercahaya!',
+]);
+
+/* ======================== PENYIMPANAN & KODE CADANGAN ======================== */
+const STORAGE_KEY = 'roket-hijaiyah-v2';
+
+function defaultState() {
+  return {
+    v: 2,
+    tier: 'jelajah',         // kecil | jelajah | kapten
+    order: 'alphabet',       // alphabet | book
+    stars: { alphabet: {}, book: {} }, // planet index -> 1..3
+    bunga: {},               // planet index -> 1 (Bintang Kecil)
+    letters: {},             // slug -> 1..5
+    unlockedAll: false,
+    settings: {
+      volumes: { voice: 1, effects: 0.8, ambience: 0.3 },
+      calm: null,            // null = ikuti perangkat, true = aktif, false = nonaktif
+    },
+  };
+}
+
+function clamp01(val, fb) {
+  return typeof val === 'number' && Number.isFinite(val) ? Math.min(1, Math.max(0, val)) : fb;
+}
+
+function sanitizeState(raw) {
+  const base = defaultState();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+
+  const stars = { alphabet: {}, book: {} };
+  for (const ord of ['alphabet', 'book']) {
+    const src = raw.stars?.[ord];
+    if (src && typeof src === 'object') {
+      for (const [k, v] of Object.entries(src)) {
+        const idx = Number(k);
+        if (Number.isInteger(idx) && idx >= 0 && idx < 7 && Number.isInteger(v) && v >= 0 && v <= 3) {
+          stars[ord][idx] = v;
+        }
+      }
+    }
+  }
+  const bunga = {};
+  if (raw.bunga && typeof raw.bunga === 'object') {
+    for (const [k, v] of Object.entries(raw.bunga)) {
+      const idx = Number(k);
+      if (Number.isInteger(idx) && idx >= 0 && idx < 7 && v) bunga[idx] = 1;
+    }
+  }
+  const letters = {};
+  if (raw.letters && typeof raw.letters === 'object') {
+    for (const slug of ALL_SLUGS) {
+      const val = raw.letters[slug];
+      if (Number.isInteger(val) && val >= GAME_SETTINGS.strength.min && val <= GAME_SETTINGS.strength.max) {
+        letters[slug] = val;
+      }
+    }
+  }
+  const validTiers = ['kecil', 'jelajah', 'kapten'];
+  return {
+    v: 2,
+    tier: validTiers.includes(raw.tier) ? raw.tier : 'jelajah',
+    order: raw.order === 'book' ? 'book' : 'alphabet',
+    stars,
+    bunga,
+    letters,
+    unlockedAll: Boolean(raw.unlockedAll),
+    settings: {
+      volumes: {
+        voice: clamp01(raw.settings?.volumes?.voice, 1),
+        effects: clamp01(raw.settings?.volumes?.effects, 0.8),
+        ambience: clamp01(raw.settings?.volumes?.ambience, 0.3),
+      },
+      calm: raw.settings?.calm === true || raw.settings?.calm === false ? raw.settings.calm : null,
+    },
+  };
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return sanitizeState(JSON.parse(saved));
+    // Migrasi halus dari versi lama (jika ada)
+    const oldStars = JSON.parse(localStorage.getItem('roketHijaiyah') || '{}');
+    const oldBunga = JSON.parse(localStorage.getItem('roketBunga') || '{}');
+    const oldTier = localStorage.getItem('roketTingkat') || 'jelajah';
+    const migrated = defaultState();
+    migrated.tier = ['kecil', 'jelajah', 'kapten'].includes(oldTier) ? oldTier : 'jelajah';
+    migrated.stars.alphabet = oldStars && typeof oldStars === 'object' ? oldStars : {};
+    migrated.bunga = oldBunga && typeof oldBunga === 'object' ? oldBunga : {};
+    return sanitizeState(migrated);
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  if (lessonMode) return; // Mode Mengajar tidak menyimpan progres
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+}
+
+function encodeBackupCode(st) {
+  const payload = { v: 2, s: st.stars, b: st.bunga, l: st.letters };
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return 'RH1-' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeBackupCode(code) {
+  try {
+    const clean = String(code || '').trim();
+    if (!clean.startsWith('RH1-')) return null;
+    const b64 = clean.slice(4).replace(/-/g, '+').replace(/_/g, '/');
+    const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+    const bin = atob(b64 + pad);
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+    if (!parsed || parsed.v !== 2) return null;
+    return sanitizeState({ stars: parsed.s, bunga: parsed.b, letters: parsed.l });
+  } catch {
+    return null;
+  }
+}
+
+function isCalmMode() {
+  if (lessonMode) return true;
+  if (state.settings.calm === true) return true;
+  if (state.settings.calm === false) return false;
+  return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function learnedLetters() {
+  return ALL_SLUGS.filter(s => (state.letters[s] || 0) >= GAME_SETTINGS.strength.learnedAt);
+}
+
+function planetData(order, i) {
+  return PLANET_ORDERS[order][i] || PLANET_ORDERS.alphabet[0];
+}
+function planetSlugs(order, i) {
+  return planetData(order, i).slugs;
+}
+function slugsUpTo(order, i) {
+  const list = [];
+  for (let k = 0; k <= i; k++) {
+    for (const s of planetSlugs(order, k)) if (!list.includes(s)) list.push(s);
+  }
+  return list;
+}
+function slugsBefore(order, i) {
+  return i <= 0 ? [] : slugsUpTo(order, i - 1);
+}
+function getPlanetStars(order, i) {
+  return state.stars[order]?.[i] || 0;
+}
+function highestFinishedPlanet(order) {
+  let best = -1;
+  for (let i = 0; i < 7; i++) if (getPlanetStars(order, i) > 0) best = i;
+  return best;
+}
+function isPlanetUnlocked(i) {
+  if (lessonMode || state.unlockedAll || state.tier === 'kecil' || i === 0) return true;
+  return getPlanetStars(state.order, i - 1) > 0;
+}
+
+/* ======================== SISTEM SUARA (WEB AUDIO + SPEECH) ======================== */
+class SoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.volumes = { voice: 1, effects: 0.8, ambience: 0.3 };
+    this.ambienceTimer = null;
+    this.ambienceActive = false;
+    this.voices = [];
+    if (window.speechSynthesis) {
+      const load = () => { try { this.voices = speechSynthesis.getVoices() || []; } catch {} };
+      load();
+      speechSynthesis.onvoiceschanged = load;
+    }
+  }
+  setVolumes(v) {
+    this.volumes = { ...this.volumes, ...v };
+    if (this.volumes.ambience <= 0.01) this.stopAmbience();
+    else if (this.ambienceActive && !this.ambienceTimer) this.startAmbience();
+  }
+  unlock() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) try { this.ctx = new AC(); } catch {}
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+  }
+  tone(freq, { duration = 0.22, type = 'sine', volume = 0.18, delay = 0, slideTo = null } = {}) {
+    if (!this.ctx || this.volumes.effects <= 0.01) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+    const peak = Math.max(0.0001, volume * this.volumes.effects);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(peak, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(g); g.connect(this.ctx.destination);
+    osc.start(now); osc.stop(now + duration + 0.03);
+  }
+  tap()     { this.unlock(); this.tone(520, { duration:0.08, type:'triangle', volume:0.13, slideTo:680 }); }
+  correct() { this.unlock(); [523.25, 659.25, 783.99].forEach((n,i) => this.tone(n, { duration:0.22, type:'triangle', volume:0.2, delay:i*0.09 })); }
+  wrong()   { this.unlock(); this.tone(260, { duration:0.18, volume:0.14, slideTo:200 }); }
+  finish()  { this.unlock(); [523.25, 659.25, 783.99, 1046.5].forEach((n,i) => this.tone(n, { duration:0.32, type:i===3?'sine':'triangle', volume:0.22, delay:i*0.11 })); }
+  startAmbience() {
+    this.ambienceActive = true;
+    if (this.ambienceTimer || this.volumes.ambience <= 0.01) return;
+    // Nada luar angkasa lembut (twinkle synth)
+    const notes = [392, 440, 523.25, 587.33, 659.25, 783.99];
+    this.ambienceTimer = setInterval(() => {
+      if (!this.ctx || !this.ambienceActive || this.volumes.ambience <= 0.01 || this.ctx.state !== 'running') return;
+      if (Math.random() > 0.45) return;
+      const now = this.ctx.currentTime;
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      const peak = 0.032 * this.volumes.ambience;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(peak, now + 0.15);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+      osc.connect(g); g.connect(this.ctx.destination);
+      osc.start(now); osc.stop(now + 1.15);
+    }, 3600);
+  }
+  stopAmbience() {
+    if (this.ambienceTimer) { clearInterval(this.ambienceTimer); this.ambienceTimer = null; }
+  }
+  stopSpeech() {
+    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch {}
+  }
+  pickVoice(prefix) {
+    const p = prefix.toLowerCase();
+    return this.voices.find(v => v.lang && v.lang.toLowerCase().startsWith(p)) || null;
+  }
+  speakId(text, { interrupt = true, rate = 0.94 } = {}) {
+    if (this.volumes.voice <= 0.01 || !window.speechSynthesis) return;
+    try {
+      if (interrupt) speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = this.pickVoice('id');
+      if (v) u.voice = v;
+      u.lang = 'id-ID'; u.rate = rate; u.volume = this.volumes.voice;
+      speechSynthesis.speak(u);
+    } catch {}
+  }
+  speakLetter(slug, { interrupt = true } = {}) {
+    const l = LETTER_MAP[slug];
+    if (!l) return;
+    this.unlock();
+    if (this.volumes.voice <= 0.01 || !window.speechSynthesis) return;
+    try {
+      if (interrupt) speechSynthesis.cancel();
+      const ar = this.pickVoice('ar');
+      const u = new SpeechSynthesisUtterance(ar ? l.speech : l.name);
+      if (ar) { u.voice = ar; u.lang = ar.lang || 'ar-SA'; u.rate = 0.78; }
+      else { const id = this.pickVoice('id'); if (id) u.voice = id; u.lang = 'id-ID'; u.rate = 0.85; }
+      u.volume = this.volumes.voice;
+      speechSynthesis.speak(u);
+    } catch {}
+  }
+  speakFindPrompt(slug) {
+    const l = LETTER_MAP[slug];
+    if (!l) return;
+    this.unlock();
+    if (this.volumes.voice <= 0.01 || !window.speechSynthesis) return;
+    try {
+      speechSynthesis.cancel();
+      const ar = this.pickVoice('ar');
+      if (ar) {
+        const p = new SpeechSynthesisUtterance('Ayo cari huruf');
+        const id = this.pickVoice('id'); if (id) p.voice = id;
+        p.lang = 'id-ID'; p.rate = 0.95; p.volume = this.volumes.voice;
+        const h = new SpeechSynthesisUtterance(l.speech);
+        h.voice = ar; h.lang = ar.lang || 'ar-SA'; h.rate = 0.78; h.volume = this.volumes.voice;
+        speechSynthesis.speak(p);
+        speechSynthesis.speak(h);
+      } else {
+        this.speakId('Ayo cari huruf ' + l.name, { interrupt: true, rate: 0.92 });
+      }
+    } catch {}
+  }
+}
+const sound = new SoundEngine();
+
+/* ======================== PERENCANA RONDE CERDAS ======================== */
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function weightedPick(items, weightFn) {
+  const weights = items.map(weightFn);
+  const total = weights.reduce((a, b) => a + b, 0);
+  if (total <= 0) return items[Math.floor(Math.random() * items.length)];
+  let r = Math.random() * total;
+  for (let i = 0; i < items.length; i++) { r -= weights[i]; if (r < 0) return items[i]; }
+  return items[items.length - 1];
+}
+function getDotSiblings(slug) {
+  const grp = DOT_GROUPS.find(g => g.includes(slug));
+  return grp ? grp.filter(s => s !== slug) : [];
+}
+function getSoundSiblings(slug) {
+  return SOUND_PAIRS.filter(p => p.includes(slug)).map(p => (p[0] === slug ? p[1] : p[0]));
+}
+function containsSubseq(seq, target) {
+  for (let i = 0; i + target.length <= seq.length; i++) {
+    if (target.every((val, k) => seq[i + k] === val)) return true;
+  }
+  return false;
+}
+function hasMuqattaat(seq) {
+  return MUQATTAAT.some(m => containsSubseq(seq, m) || containsSubseq(seq, [...m].reverse()));
+}
+function* permutations(arr) {
+  if (arr.length <= 1) { yield [...arr]; return; }
+  for (let i = 0; i < arr.length; i++) {
+    const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
+    for (const p of permutations(rest)) yield [arr[i], ...p];
+  }
+}
+function avoidMuqattaatOrder(choices) {
+  if (!hasMuqattaat(choices)) return choices;
+  for (const p of permutations(choices)) if (!hasMuqattaat(p)) return p;
+  return choices;
+}
+function pickDistractors(target, pool, count, missionType) {
+  const candidates = pool.filter(s => s !== target);
+  const limit = Math.max(0, Math.min(count, candidates.length));
+  const priorities = [];
+  if (missionType === 'spot-the-dots') priorities.push(getDotSiblings(target));
+  else if (missionType === 'listen-first') priorities.push(getSoundSiblings(target), getDotSiblings(target));
+
+  const chosen = [];
+  for (const grp of priorities) {
+    for (const s of shuffle(candidates.filter(c => grp.includes(c)))) {
+      if (!chosen.includes(s)) chosen.push(s);
+    }
+  }
+  const rest = shuffle(candidates.filter(c => !chosen.includes(c)));
+  return [...chosen, ...rest].slice(0, limit);
+}
+
+function createRoundPlanner({ newPool, reviewPool, allPool, missionType, totalRounds, strengths }) {
+  const levels = {};
+  for (const s of allPool) {
+    const v = strengths[s];
+    levels[s] = Number.isInteger(v) && v >= 1 && v <= 5 ? v : 1;
+  }
+  const queue = [];
+  if (newPool.length === 0) {
+    for (let k = 0; k < totalRounds; k++) queue.push({ kind: 'review' });
+  } else if (reviewPool.length === 0) {
+    for (let k = 0; k < totalRounds; k++) queue.push({ kind: 'new' });
+  } else {
+    const revNeeded = Math.ceil(totalRounds * GAME_SETTINGS.minReviewShare);
+    let n = totalRounds - revNeeded, r = revNeeded;
+    while (queue.length < totalRounds) {
+      if (n > 0) { queue.push({ kind: 'new' }); n--; }
+      if (r > 0 && queue.length < totalRounds) { queue.push({ kind: 'review' }); r--; }
+    }
+  }
+
+  let index = 0, lastTarget = null, current = null, newBag = [], firstTryCorrect = 0, questions = 0, extraRounds = 0;
+  function pickNew() {
+    if (newBag.length === 0) newBag = shuffle(newPool);
+    const idx = newBag.findIndex(s => s !== lastTarget);
+    return idx !== -1 ? newBag.splice(idx, 1)[0] : newBag.shift();
+  }
+  function pickReview() {
+    const pool = reviewPool.filter(s => s !== lastTarget);
+    const usable = pool.length ? pool : reviewPool;
+    return weightedPick(usable, s => 6 - (levels[s] || 1));
+  }
+  return {
+    get total() { return queue.length; },
+    hasNext() { return index < queue.length; },
+    next() {
+      if (index >= queue.length) return null;
+      const item = queue[index];
+      const retry = item.kind === 'forced';
+      const target = retry ? item.forced : item.kind === 'new' ? pickNew() : pickReview();
+      const choiceCount = index < 4 ? GAME_SETTINGS.choicesEarly : GAME_SETTINGS.choicesLate;
+      const distCount = Math.min(choiceCount, allPool.length) - 1;
+      const choices = avoidMuqattaatOrder(shuffle([target, ...pickDistractors(target, allPool, distCount, missionType)]));
+      lastTarget = target;
+      index++;
+      current = { number: index, target, retry, choices };
+      return current;
+    },
+    record(firstTry) {
+      if (!current) return;
+      const { target } = current;
+      current = null;
+      questions++;
+      if (firstTry) firstTryCorrect++;
+      levels[target] = Math.max(1, Math.min(5, (levels[target] || 1) + (firstTry ? 1 : -1)));
+      if (!firstTry && extraRounds < GAME_SETTINGS.maxExtraRounds) {
+        queue.splice(Math.min(index + 1, queue.length), 0, { kind: 'forced', forced: target });
+        extraRounds++;
+      }
+    },
+    result() {
+      return {
+        levels: { ...levels },
+        firstTryCorrect,
+        questions,
+        extraRounds,
+        accuracy: questions > 0 ? firstTryCorrect / questions : 0,
+      };
+    },
+  };
+}
+
+/* ======================== UTILITAS UI & STATE ======================== */
+const app = document.getElementById('app');
+const dialogRoot = document.getElementById('dialog-root');
+const lessonBadge = document.getElementById('lesson-badge');
+const toastEl = document.getElementById('toast');
+
+let state = loadState();
+let lessonMode = false;
+let listenTimer = null;
+let nextRoundTimer = null;
+let toastTimer = null;
+let lastViewFn = () => beranda();
+
+sound.setVolumes(state.settings.volumes);
+
+function el(tag, teks, kelas, klik) {
+  const e = document.createElement(tag);
+  e.textContent = teks || '';
+  if (kelas) e.className = kelas;
+  if (klik) e.onclick = klik;
+  return e;
+}
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+}
+function clearTimers() {
+  clearTimeout(listenTimer);
+  clearTimeout(nextRoundTimer);
+  listenTimer = null;
+  nextRoundTimer = null;
+}
+function applyCalmClass() {
+  document.body.classList.toggle('calm', isCalmMode());
+  lessonBadge.hidden = !lessonMode;
+  lessonBadge.textContent = 'Mode Mengajar · ' + ORDER_NAMES[state.order];
+}
+function latar(p) {
+  const d = document.getElementById('dunia');
+  d.style.background = p[2];
+  d.className = p[0] === 'Saturnus' ? 'cincin' : '';
+  document.body.style.background = 'radial-gradient(circle at 50% 0,' + p[1] + ',#07061a 75%)';
+}
+function pesta() {
+  if (isCalmMode()) return;
+  for (let i = 0; i < 28; i++) {
+    const s = el('span', ['⭐', '🎉', '✨', '🪐'][i % 4], 'hujan');
+    s.style.left = Math.random() * 95 + 'vw';
+    s.style.animationDelay = Math.random() * 0.8 + 's';
+    document.body.append(s);
+    setTimeout(() => s.remove(), 3600);
+  }
+}
+function balon(t) {
+  const b = app.querySelector('.balon');
+  if (b) b.textContent = t;
+}
+function buatTopbar(judulChip, tombolKembali = beranda, labelKembali = '🏠 Peta') {
+  const bar = el('div', '', 'topbar');
+  const kiri = el('div', '', 'topbar-group');
+  if (tombolKembali) kiri.append(el('button', labelKembali, 'btn-pill', () => { sound.tap(); tombolKembali(); }));
+  if (judulChip) {
+    const c = el('span', judulChip, 'chip chip--gold');
+    kiri.append(c);
+  }
+  const kanan = el('div', '', 'topbar-group');
+  kanan.append(el('button', '🌟 Galaksi', 'btn-pill', () => { sound.tap(); galaksiHuruf(); }));
+  kanan.append(el('button', '🪪 Kartu', 'btn-pill', () => { sound.tap(); kartuLatihan(); }));
+  kanan.append(el('button', '🔒', 'btn-pill btn-icon', () => { sound.tap(); bukaGerbangOrangTua(); }));
+  bar.append(kiri, kanan);
+  return bar;
+}
+function layar(judul, pesan, isi = [], opts = {}) {
+  clearTimers();
+  sound.stopSpeech();
+  applyCalmClass();
+  const bar = buatTopbar(opts.chip || '', opts.back === false ? null : (opts.back || beranda), opts.backLabel || '🏠 Peta');
+  const h = el('h1', judul);
+  const deck = el('div', '', 'bip-deck');
+  const halo = el('div', '', 'bip-halo', () => {
+    sound.tap();
+    sound.speakId(pesan);
+  });
+  halo.title = 'Ketuk Bip untuk membacakan';
+  const robot = el('div', '🤖', opts.cheer ? 'robot sorak' : 'robot');
+  halo.append(robot);
+  const b = el('div', pesan, 'balon');
+  deck.append(halo, b);
+  app.replaceChildren(bar, h, deck, ...isi);
+}
+
+/* ======================== BERANDA / PETA TATA SURYA ======================== */
+function beranda() {
+  lastViewFn = beranda;
+  latar(BUMI);
+  const highest = highestFinishedPlanet(state.order);
+  const nextIdx = Math.min(6, highest + 1);
+  const orbitWrap = el('div', '', 'orbit-map');
+  const grid = el('div', '', 'orbit-grid');
+
+  for (let i = 0; i < 7; i++) {
+    const pd = planetData(state.order, i);
+    const unlocked = isPlanetUnlocked(i);
+    const stars = getPlanetStars(state.order, i);
+    const isNow = unlocked && i === nextIdx && stars === 0 && state.tier !== 'kecil';
+    const slot = el('div', '', 'planet-slot');
+    if (isNow) slot.append(el('span', '🚀', 'roket-pin'));
+
+    const p = el('button', '', 'planet' + (isNow ? ' sekarang' : ''), () => {
+      sound.unlock();
+      sound.tap();
+      sound.startAmbience();
+      tiba(i);
+    });
+    p.style.background = PL[i][2];
+    p.disabled = !unlocked;
+
+    const name = el('span', PL[i][0], 'pl-name');
+    const glyphs = el('span', unlocked ? pd.slugs.map(s => LETTER_MAP[s].glyph).join(' ') : '🔒', 'pl-glyphs ar');
+    const type = el('span', MISSION_LABELS[pd.type], 'pl-type');
+    const st = el('span', state.tier === 'kecil' ? (state.bunga[i] ? '🌸' : '') : ('★'.repeat(stars) + '☆'.repeat(3 - stars)), 'pl-stars');
+    p.append(name, glyphs, type, st);
+    slot.append(p);
+    grid.append(slot);
+  }
+  orbitWrap.append(grid);
+
+  // Bar pilihan tingkat usia
+  const menuTier = el('div', '', 'grid');
+  [['kecil', '🌱 Bintang Kecil (2–4 th)'], ['jelajah', '🚀 Penjelajah (5–7 th)'], ['kapten', '🪐 Kapten (8–10 th)']].forEach(([t, label]) => {
+    const btn = el('button', (state.tier === t ? '✔ ' : '') + label, 'btn-pill' + (state.tier === t ? ' aktif' : ''), () => {
+      sound.tap();
+      state.tier = t;
+      saveState();
+      beranda();
+    });
+    menuTier.append(btn);
+  });
+
+  // Bar aksi tambahan: Ganti urutan & Misi Ulasan
+  const aksi = el('div', '', 'grid');
+  const learnedCount = learnedLetters().length;
+  aksi.append(el('button', `⇄ Urutan: ${ORDER_NAMES[state.order]}`, 'btn-pill', () => {
+    sound.tap();
+    state.order = state.order === 'alphabet' ? 'book' : 'alphabet';
+    saveState();
+    showToast('Beralih ke ' + ORDER_NAMES[state.order]);
+    beranda();
+  }));
+  const poolUlasan = slugsUpTo(state.order, Math.max(0, highest));
+  aksi.append(el('button', '🌌 Misi Ulasan Huruf', 'btn-teal', () => {
+    sound.unlock();
+    sound.tap();
+    sound.startAmbience();
+    misiUlasan(poolUlasan);
+  }));
+  aksi.append(el('button', `🌍 Bumi, rumah kita`, 'btn-pill', () => {
+    balon(BUMI[3]);
+    sound.speakId(BUMI[3]);
+  }));
+
+  layar(
+    '🚀 Roket Hijaiyah',
+    `Halo! Aku Bip. Kita belajar 29 huruf hijaiyah (${ORDER_NAMES[state.order]}). Pilih planet, yuk!`,
+    [menuTier, orbitWrap, aksi],
+    { back: false, chip: `🌟 ${learnedCount}/29 dikuasai` }
+  );
+}
+
+/* ======================== GALAKSI HURUF (OBSERVATORIUM 29 HURUF) ======================== */
+function galaksiHuruf() {
+  lastViewFn = galaksiHuruf;
+  latar(BUMI);
+  const learned = learnedLetters().length;
+  const panel = el('div', '', 'panel');
+  const info = el('p', `🌟 ${learned} dari ${LETTERS.length} huruf sudah dikuasai! Ketuk huruf untuk mendengar bunyi & tipsnya.`, '');
+  info.style.margin = '0 0 6px';
+  const grid = el('div', '', 'galaksi-grid');
+
+  LETTERS.forEach(l => {
+    const s = state.letters[l.slug] || 0;
+    const ikon = s >= GAME_SETTINGS.strength.learnedAt ? '🌟' : s > 0 ? '☄️' : '✨';
+    const status = s >= GAME_SETTINGS.strength.learnedAt ? 'Dikuasai' : s > 0 ? 'Tumbuh' : 'Baru';
+    const cls = s >= GAME_SETTINGS.strength.learnedAt ? 'plot-card kuasai' : s > 0 ? 'plot-card tumbuh' : 'plot-card';
+    const card = el('button', '', cls, () => {
+      sound.tap();
+      sound.speakLetter(l.slug);
+      balon(`${l.name} (${l.glyph}): ${l.tip}`);
+    });
+    const bar = el('div', '', 'energy-bar');
+    for (let seg = 1; seg <= 5; seg++) {
+      const iSeg = document.createElement('i');
+      if (seg <= s) iSeg.className = s >= GAME_SETTINGS.strength.learnedAt ? 'master' : 'on';
+      bar.append(iSeg);
+    }
+    card.append(
+      el('span', ikon, ''),
+      el('span', l.glyph, 'plot-glyph ar'),
+      el('span', l.name, 'plot-name'),
+      el('span', status, 'plot-lvl'),
+      bar,
+    );
+    grid.append(card);
+  });
+
+  panel.append(info, grid);
+  layar('🌌 Galaksi Huruf', 'Semua 29 huruf hijaiyah (termasuk Hamzah ء) ada di sini!', [panel], {
+    chip: `${learned}/29 bintang terang`,
+  });
+}
+
+/* ======================== KARTU LATIHAN & KODE CADANGAN ======================== */
+function kartuLatihan() {
+  lastViewFn = kartuLatihan;
+  latar(BUMI);
+  const bestAlpha = highestFinishedPlanet('alphabet');
+  const bestBook = highestFinishedPlanet('book');
+  const learned = learnedLetters().length;
+  const code = encodeBackupCode(state);
+
+  const panel = el('div', '', 'panel');
+  const stats = el('div', '', 'stats-row');
+  [
+    [`${learned}/29`, 'Huruf dikuasai'],
+    [bestAlpha >= 0 ? PL[bestAlpha][0] : 'Belum mulai', 'Urutan Alfabet'],
+    [bestBook >= 0 ? PL[bestBook][0] : 'Belum mulai', 'Urutan Bertahap'],
+  ].forEach(([val, lbl]) => {
+    const p = el('div', '', 'stat-pill');
+    p.append(el('strong', val), el('span', lbl));
+    stats.append(p);
+  });
+
+  const judulKode = el('h3', 'Kode Cadangan Progres');
+  const ket = el('p', 'Simpan kode ini atau masukkan di perangkat lain melalui Pojok Orang Tua agar bintang tidak hilang.');
+  ket.style.fontSize = '13.5px'; ket.style.color = '#d6d8f5'; ket.style.margin = '4px 0';
+  const box = el('div', code, 'backup-box');
+  const btnCopy = el('button', '📋 Salin Kode', 'btn-teal', async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast('Kode cadangan berhasil disalin!');
+    } catch {
+      showToast('Salin kode di atas secara manual.');
+    }
+  });
+
+  panel.append(stats, judulKode, ket, box, btnCopy);
+  layar('🪪 Kartu Latihan', 'Ringkasan perjalanan antariksa huruf hijaiyahmu!', [panel], {
+    chip: ORDER_NAMES[state.order],
+  });
+}
+
+/* ======================== TIBA DI PLANET ======================== */
+function tiba(i) {
+  lastViewFn = () => tiba(i);
+  const pd = planetData(state.order, i);
+  latar(PL[i]);
+  const aksi = el('div', '', 'grid');
+  aksi.append(el('button', '🔊 Bacakan Fakta', 'btn-pill', () => sound.speakId(PL[i][0] + '. ' + PL[i][3])));
+  aksi.append(el('button', 'Ayo belajar huruf ➜', '', () => {
+    sound.tap();
+    state.tier === 'kecil' ? kecil(i, 0) : kenal(i);
+  }));
+  const infoMisi = el('div', '', 'chip chip--gold');
+  infoMisi.textContent = `Misi ${MISSION_LABELS[pd.type]} · ${MISSION_DESC[pd.type]}`;
+  layar('🪐 ' + PL[i][0], PL[i][3], [infoMisi, aksi], {
+    chip: `${PL[i][0]} · ${pd.slugs.length} huruf`,
+  });
+}
+
+/* ======================== TINGKAT 1: BINTANG KECIL (2–4 THN) ======================== */
+function kecil(i, n) {
+  const slugs = planetSlugs(state.order, i);
+  const start = n * 2;
+  const pair = slugs.slice(start, start + 2);
+  if (pair.length < 2) {
+    state.bunga[i] = 1;
+    saveState();
+    pesta();
+    sound.finish();
+    sound.speakId('Hebat! Sekarang istirahat dulu, ya.');
+    return layar('🎉 Hebat!', 'Istirahat dulu, ya.', [
+      el('div', '', 'grid', null),
+      el('button', '🔁 Main Lagi', 'nama', () => kecil(i, 0)),
+      el('button', '🏠 Peta', 'btn-teal nama', beranda),
+    ]);
+  }
+  const sudah = new Set();
+  const g = el('div', '', 'grid'); g.dir = 'rtl';
+  const main = el('button', '▶️', 'nama', () => cariKecil(i, n, pair, shuffle(pair), 0));
+  main.disabled = true;
+
+  pair.forEach(slug => {
+    const h = LETTER_MAP[slug];
+    const k = el('button', h.glyph, 'huruf besar ar', () => {
+      sound.speakLetter(slug);
+      sound.tone(660, { duration:0.12 });
+      k.classList.remove('kedip'); void k.offsetWidth; k.classList.add('kedip');
+      balon(h.name + ' — ' + h.tip);
+      sudah.add(slug);
+      main.disabled = sudah.size < pair.length;
+    });
+    g.append(k);
+  });
+  layar('🌟 ' + PL[i][0], 'Ketuk hurufnya untuk mendengar namanya!', [g, main], { chip: 'Bintang Kecil' });
+}
+
+function cariKecil(i, n, pair, urutan, ke) {
+  if (ke === urutan.length) {
+    const hasMore = (n + 1) * 2 < planetSlugs(state.order, i).length;
+    if (hasMore) return kecil(i, n + 1);
+    state.bunga[i] = 1;
+    saveState();
+    pesta();
+    sound.finish();
+    sound.speakId('Hebat! Sekarang istirahat dulu, ya.');
+    return layar('🎉 Hebat!', 'Istirahat dulu, ya.', [
+      el('button', '🔁', 'nama', () => kecil(i, 0)),
+      el('button', '🏠', 'btn-teal nama', beranda),
+    ], { cheer: true });
+  }
+  const targetSlug = urutan[ke];
+  const t = LETTER_MAP[targetSlug];
+  const g = el('div', '', 'grid'); g.dir = 'rtl';
+  const tanya = () => sound.speakId('Mana huruf ' + t.name + '?');
+  let usai = false, kartuBenar = null;
+
+  pair.forEach(slug => {
+    const h = LETTER_MAP[slug];
+    const k = el('button', h.glyph, 'huruf besar ar', () => {
+      if (usai) return;
+      if (slug === targetSlug) {
+        usai = true;
+        k.classList.add('kedip');
+        pesta();
+        sound.correct();
+        sound.speakLetter(targetSlug);
+        balon('⭐ ' + t.name + '!');
+        setTimeout(() => { if (g.isConnected) cariKecil(i, n, pair, urutan, ke + 1); }, 1900);
+      } else {
+        if (kartuBenar) { kartuBenar.classList.remove('kedip'); void kartuBenar.offsetWidth; kartuBenar.classList.add('kedip'); }
+        sound.speakLetter(targetSlug);
+        balon('Ini ' + t.name);
+      }
+    });
+    if (slug === targetSlug) kartuBenar = k;
+    g.append(k);
+  });
+  layar('Mana ' + t.name + '?', '👂 Dengarkan, lalu ketuk hurufnya.', [g, el('button', '🔊 Dengar Lagi', 'btn-pill', tanya)], { chip: 'Bintang Kecil' });
+  tanya();
+}
+
+/* ======================== LANGKAH 1: KENALAN ======================== */
+function kenal(i) {
+  const pd = planetData(state.order, i);
+  const g = el('div', '', 'grid'); g.dir = 'rtl';
+  const sudah = new Set();
+  const lanjut = el('button', 'Lanjut: Menulis ✏️', '', () => tulis(i, 0));
+  lanjut.disabled = true;
+
+  pd.slugs.forEach(slug => {
+    const h = LETTER_MAP[slug];
+    const k = el('button', '', 'meet-card', () => {
+      sound.tap();
+      sound.speakLetter(slug);
+      balon(h.name + ': ' + h.tip);
+      sudah.add(slug);
+      k.classList.add('sudah');
+      k.querySelector('.meet-check').textContent = '✓ Sudah didengar';
+      lanjut.disabled = sudah.size < pd.slugs.length;
+    });
+    k.append(
+      el('span', h.glyph, 'meet-glyph ar'),
+      el('span', h.name, 'meet-name'),
+      el('span', h.tip, 'meet-tip'),
+      el('span', 'Ketuk untuk dengar 🔊', 'meet-check'),
+    );
+    g.append(k);
+  });
+
+  const btnLangsung = el('button', 'Langsung Kuis ★', 'btn-teal', () => mulaiKuisPlanet(i));
+  layar('1. Kenalan Huruf', `Ketuk semua huruf di ${PL[i][0]} untuk mendengar namanya.`, [g, el('div', '', 'row-inline')], {
+    chip: `${PL[i][0]} · ${MISSION_LABELS[pd.type]}`,
+  });
+  const aksi = app.querySelector('.row-inline');
+  aksi.style.justifyContent = 'center';
+  aksi.append(lanjut, btnLangsung);
+}
+
+/* ======================== LANGKAH 2: TULIS TERPANDU (STROKE-BY-STROKE) ======================== */
+const TRACE_CFG = Object.freeze({
+  corridor: 0.115,
+  lookahead: 0.18,
+  startRadius: 0.125,
+  dotRadius: 0.115,
+  endSkip: 0.055,
+  liftSkip: 0.06,
+  arrowSpacing: 0.14,
+  idleMs: 5000,
+  triesWithoutProgress: 3,
+  fadeAfterMs: 400,
+  fadeMs: 300,
+  watchPxPerSec: 0.38,
+  watchDotMs: 550,
+  watchGapMs: 260,
+  watchHoldMs: 700,
+});
+
+// Data goresan normalisasi [0..1, 0..1] untuk seluruh 29 huruf hijaiyah (kanan->kiri, atas->bawah, titik terakhir)
+const L = pts => ({ kind: 'line', points: pts });
+const D = (x, y) => ({ kind: 'dot', at: [x, y] });
+const TRACE_STROKES = Object.freeze({
+  alif:  [L([[0.50,0.20],[0.50,0.74]])],
+  baa:   [L([[0.78,0.44],[0.78,0.58],[0.68,0.66],[0.32,0.66],[0.22,0.58],[0.22,0.44]]), D(0.50,0.80)],
+  taa:   [L([[0.78,0.44],[0.78,0.58],[0.68,0.66],[0.32,0.66],[0.22,0.58],[0.22,0.44]]), D(0.43,0.34), D(0.57,0.34)],
+  thaa:  [L([[0.78,0.44],[0.78,0.58],[0.68,0.66],[0.32,0.66],[0.22,0.58],[0.22,0.44]]), D(0.42,0.37), D(0.58,0.37), D(0.50,0.24)],
+  jeem:  [L([[0.34,0.34],[0.46,0.28],[0.68,0.31],[0.56,0.39],[0.36,0.50],[0.31,0.65],[0.40,0.78],[0.58,0.80],[0.70,0.73]]), D(0.52,0.58)],
+  hhaa:  [L([[0.34,0.34],[0.46,0.28],[0.68,0.31],[0.56,0.39],[0.36,0.50],[0.31,0.65],[0.40,0.78],[0.58,0.80],[0.70,0.73]])],
+  khaa:  [L([[0.34,0.34],[0.46,0.28],[0.68,0.31],[0.56,0.39],[0.36,0.50],[0.31,0.65],[0.40,0.78],[0.58,0.80],[0.70,0.73]]), D(0.50,0.17)],
+  daal:  [L([[0.42,0.36],[0.58,0.46],[0.64,0.62],[0.52,0.70],[0.34,0.70]])],
+  dhaal: [L([[0.42,0.36],[0.58,0.46],[0.64,0.62],[0.52,0.70],[0.34,0.70]]), D(0.54,0.22)],
+  raa:   [L([[0.64,0.38],[0.64,0.56],[0.54,0.72],[0.34,0.80]])],
+  zaay:  [L([[0.64,0.38],[0.64,0.56],[0.54,0.72],[0.34,0.80]]), D(0.60,0.22)],
+  seen:  [L([[0.82,0.46],[0.80,0.60],[0.70,0.60],[0.68,0.46],[0.66,0.60],[0.56,0.60],[0.54,0.48],[0.50,0.68],[0.38,0.79],[0.24,0.75],[0.20,0.60],[0.24,0.46]])],
+  sheen: [L([[0.82,0.46],[0.80,0.60],[0.70,0.60],[0.68,0.46],[0.66,0.60],[0.56,0.60],[0.54,0.48],[0.50,0.68],[0.38,0.79],[0.24,0.75],[0.20,0.60],[0.24,0.46]]), D(0.62,0.32), D(0.76,0.32), D(0.69,0.20)],
+  saad:  [L([[0.50,0.54],[0.60,0.40],[0.74,0.39],[0.82,0.49],[0.76,0.60],[0.52,0.60],[0.48,0.49],[0.46,0.68],[0.35,0.79],[0.22,0.75],[0.18,0.60],[0.22,0.48]])],
+  daad:  [L([[0.50,0.54],[0.60,0.40],[0.74,0.39],[0.82,0.49],[0.76,0.60],[0.52,0.60],[0.48,0.49],[0.46,0.68],[0.35,0.79],[0.22,0.75],[0.18,0.60],[0.22,0.48]]), D(0.66,0.25)],
+  ttaa:  [L([[0.36,0.58],[0.48,0.44],[0.66,0.43],[0.74,0.54],[0.66,0.64],[0.32,0.64]]), L([[0.42,0.20],[0.42,0.63]])],
+  zzaa:  [L([[0.36,0.58],[0.48,0.44],[0.66,0.43],[0.74,0.54],[0.66,0.64],[0.32,0.64]]), L([[0.42,0.20],[0.42,0.63]]), D(0.60,0.28)],
+  ayn:   [L([[0.64,0.29],[0.50,0.26],[0.40,0.34],[0.46,0.46],[0.60,0.48],[0.42,0.56],[0.32,0.70],[0.42,0.82],[0.62,0.82],[0.72,0.74]])],
+  ghayn: [L([[0.64,0.29],[0.50,0.26],[0.40,0.34],[0.46,0.46],[0.60,0.48],[0.42,0.56],[0.32,0.70],[0.42,0.82],[0.62,0.82],[0.72,0.74]]), D(0.52,0.14)],
+  faa:   [L([[0.64,0.48],[0.56,0.38],[0.64,0.30],[0.74,0.36],[0.74,0.56],[0.64,0.64],[0.32,0.64],[0.24,0.54],[0.24,0.44]]), D(0.64,0.18)],
+  qaaf:  [L([[0.66,0.46],[0.56,0.36],[0.64,0.26],[0.74,0.34],[0.72,0.60],[0.60,0.78],[0.40,0.80],[0.26,0.70],[0.26,0.50]]), D(0.58,0.14), D(0.72,0.14)],
+  kaaf:  [L([[0.68,0.22],[0.68,0.60],[0.58,0.68],[0.30,0.68],[0.22,0.58],[0.22,0.48]]), L([[0.50,0.38],[0.43,0.44],[0.50,0.50],[0.42,0.55]])],
+  laam:  [L([[0.64,0.20],[0.64,0.62],[0.58,0.78],[0.40,0.81],[0.26,0.72],[0.26,0.54]])],
+  meem:  [L([[0.54,0.44],[0.66,0.36],[0.74,0.46],[0.66,0.56],[0.54,0.50],[0.38,0.54],[0.32,0.66],[0.32,0.82]])],
+  noon:  [L([[0.74,0.42],[0.74,0.60],[0.62,0.76],[0.40,0.76],[0.26,0.60],[0.26,0.42]]), D(0.50,0.34)],
+  haa:   [L([[0.48,0.34],[0.64,0.40],[0.66,0.58],[0.52,0.68],[0.36,0.60],[0.36,0.44],[0.48,0.34]])],
+  waaw:  [L([[0.64,0.48],[0.52,0.44],[0.50,0.32],[0.62,0.28],[0.68,0.40],[0.66,0.58],[0.54,0.74],[0.34,0.82]])],
+  hamza: [L([[0.60,0.34],[0.46,0.34],[0.40,0.44],[0.54,0.50],[0.64,0.58],[0.36,0.66]])],
+  yaa:   [L([[0.72,0.34],[0.58,0.30],[0.50,0.40],[0.64,0.50],[0.72,0.62],[0.62,0.78],[0.40,0.80],[0.26,0.68],[0.26,0.52]]), D(0.42,0.86), D(0.56,0.86)],
+});
+
+function buildPolyline(pts) {
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) {
+    cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  }
+  return { points: pts, cum, length: cum[cum.length - 1] || 0 };
+}
+function pointAtArc(poly, s) {
+  const clamped = Math.max(0, Math.min(poly.length, s));
+  for (let i = 1; i < poly.cum.length; i++) {
+    if (clamped <= poly.cum[i]) {
+      const span = poly.cum[i] - poly.cum[i - 1] || 1;
+      const t = (clamped - poly.cum[i - 1]) / span;
+      return [
+        poly.points[i - 1][0] + (poly.points[i][0] - poly.points[i - 1][0]) * t,
+        poly.points[i - 1][1] + (poly.points[i][1] - poly.points[i - 1][1]) * t,
+      ];
+    }
+  }
+  return [...poly.points[poly.points.length - 1]];
+}
+function slicePolyline(poly, sEnd) {
+  const out = [poly.points[0]];
+  const target = Math.max(0, Math.min(poly.length, sEnd));
+  for (let i = 1; i < poly.points.length; i++) {
+    if (poly.cum[i] < target) out.push(poly.points[i]);
+    else { out.push(pointAtArc(poly, target)); break; }
+  }
+  return out;
+}
+function distToSeg(poly, idx, p) {
+  const a = poly.points[idx], b = poly.points[idx + 1];
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const len2 = dx * dx + dy * dy;
+  const t = len2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2)) : 0;
+  const s = poly.cum[idx] + (poly.cum[idx + 1] - poly.cum[idx]) * t;
+  const d = Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy));
+  return { s, d };
+}
+
+function tulis(i, n, modeBebas = false) {
+  const slugs = planetSlugs(state.order, i);
+  if (n >= slugs.length) return pasang(i);
+  const slug = slugs[n];
+  const h = LETTER_MAP[slug];
+  const strokes = TRACE_STROKES[slug] || [L([[0.5,0.22],[0.5,0.74]])];
+  const polylines = strokes.map(st => st.kind === 'line' ? buildPolyline(st.points) : null);
+
+  const SIZE = 320;
+  const c = el('canvas');
+  c.width = c.height = SIZE;
+  c.style.width = '320px';
+  c.style.height = '320px';
+  const ctx = c.getContext('2d');
+
+  // Progress bar di atas kanvas
+  const progWrap = el('div', '', 'hud-flight');
+  progWrap.style.maxWidth = '360px';
+  const progBar = el('div', '', 'progress-bar');
+  const progFill = el('div', '', 'progress-fill');
+  progBar.append(progFill);
+  const progLabel = el('div', '', 'chip');
+  progLabel.style.marginTop = '4px';
+  progWrap.append(progBar, progLabel);
+
+  // State mode terpandu
+  let activeIdx = 0;
+  let progressArc = 0;
+  let dragging = false;
+  let dragMadeProgress = false;
+  let doneAll = false;
+  let hintLevel = 0; // 0: none, 1: point, 2: show demo
+  let triesNoProg = 0;
+  let lastActionAt = performance.now();
+  let fadingTrails = []; // { pts, endedAt }
+  let activeTrail = [];
+  let watching = false;
+  let watchStart = null;
+  let watchHoldUntil = null;
+  let rafId = null;
+  let advanceTimer = null;
+  let lastNow = 0;
+
+  // State mode bebas
+  const freeCanvas = el('canvas');
+  freeCanvas.width = freeCanvas.height = SIZE;
+  const fx = freeCanvas.getContext('2d');
+  let freeDown = false, freeLast = null;
+
+  const toNorm = e => {
+    const r = c.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  };
+  const toPx = ([x, y]) => [x * SIZE, y * SIZE];
+
+  function drawGuidelines() {
+    // Kertas latihan futuristik halus + garis bantu buku tulis
+    ctx.fillStyle = '#fbfdff';
+    ctx.fillRect(0, 0, SIZE, SIZE);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(46,196,182,.22)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 6]);
+    [0.32, 0.52].forEach(y => {
+      ctx.beginPath(); ctx.moveTo(20, y * SIZE); ctx.lineTo(SIZE - 20, y * SIZE); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(108,92,231,.28)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, 0.66 * SIZE); ctx.lineTo(SIZE - 20, 0.66 * SIZE); ctx.stroke();
+    // Garis tengah vertikal samar
+    ctx.strokeStyle = 'rgba(108,92,231,.1)';
+    ctx.setLineDash([4, 8]);
+    ctx.beginPath(); ctx.moveTo(SIZE * 0.5, 20); ctx.lineTo(SIZE * 0.5, SIZE - 20); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawArrowHead(p, angle, color, size = 10) {
+    ctx.save();
+    ctx.translate(p[0], p[1]);
+    ctx.rotate(angle);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(size * 0.7, 0);
+    ctx.lineTo(-size * 0.65, -size * 0.58);
+    ctx.lineTo(-size * 0.35, 0);
+    ctx.lineTo(-size * 0.65, size * 0.58);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawStrokeLine(pts, color, width, dash = null) {
+    if (pts.length < 2) return;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    const p0 = toPx(pts[0]);
+    ctx.moveTo(p0[0], p0[1]);
+    for (let k = 1; k < pts.length; k++) {
+      const pk = toPx(pts[k]);
+      ctx.lineTo(pk[0], pk[1]);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function updateProgUI() {
+    if (modeBebas) {
+      progFill.style.width = '100%';
+      progLabel.textContent = 'Mode Coret Bebas — Tebalkan huruf sesukamu';
+      return;
+    }
+    if (watching) {
+      progFill.style.width = '100%';
+      progLabel.textContent = `👀 Sedang memperagakan huruf ${h.name}...`;
+      return;
+    }
+    const pct = Math.round((activeIdx / Math.max(1, strokes.length)) * 100);
+    progFill.style.width = (doneAll ? 100 : pct) + '%';
+    if (doneAll) progLabel.textContent = `✨ Selesai! (${strokes.length}/${strokes.length})`;
+    else {
+      const st = strokes[activeIdx];
+      progLabel.textContent = st.kind === 'dot'
+        ? `Langkah ${activeIdx + 1}/${strokes.length} · Ketuk titiknya`
+        : `Langkah ${activeIdx + 1}/${strokes.length} · Ikuti panah`;
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId && c.isConnected) rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function startWatch() {
+    if (modeBebas) return;
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    doneAll = false;
+    dragging = false;
+    activeTrail = [];
+    watching = true;
+    watchStart = null;
+    watchHoldUntil = null;
+    hintLevel = 0;
+    triesNoProg = 0;
+    lastActionAt = lastNow || performance.now();
+    sound.tap();
+    updateProgUI();
+    balon('Perhatikan animasi cara menulis huruf ' + h.name + ' ya!');
+    ensureLoop();
+  }
+
+  function renderFrame(now) {
+    rafId = null;
+    if (!c.isConnected) return;
+    lastNow = now;
+    drawGuidelines();
+
+    if (modeBebas) {
+      ctx.save();
+      ctx.font = '195px "Amiri","Noto Naskh Arabic",serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ddd8f5';
+      ctx.fillText(h.glyph, SIZE / 2, SIZE * 0.48);
+      ctx.restore();
+      ctx.drawImage(freeCanvas, 0, 0);
+      rafId = requestAnimationFrame(renderFrame);
+      return;
+    }
+
+    // Cek eskalasi bantuan otomatis (idle 5 detik / 3x salah arah)
+    if (!doneAll && !watching && !dragging) {
+      if (now - lastActionAt >= TRACE_CFG.idleMs || triesNoProg >= TRACE_CFG.triesWithoutProgress) {
+        hintLevel++;
+        triesNoProg = 0;
+        lastActionAt = now;
+        if (hintLevel === 1) {
+          balon(strokes[activeIdx].kind === 'dot' ? 'Ketuk lingkaran berkedip untuk menaruh titik!' : 'Mulai dari lingkaran biru yang berkedip, ya!');
+        } else if (hintLevel >= 2) {
+          startWatch();
+        }
+      }
+    }
+
+    // 1. Siluet huruf Arab samar sebagai referensi bentuk
+    ctx.save();
+    ctx.font = '200px "Amiri","Noto Naskh Arabic",serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(108,92,231,.08)';
+    ctx.fillText(h.glyph, SIZE / 2, SIZE * 0.49);
+    ctx.restore();
+
+    // 2. Jalur semua stroke belum selesai (abu-abu lembut)
+    strokes.forEach((st, idx) => {
+      if (idx < activeIdx) return;
+      if (st.kind === 'line') {
+        drawStrokeLine(st.points, idx === activeIdx ? 'rgba(108,92,231,.22)' : 'rgba(108,92,231,.12)', 26);
+        if (idx === activeIdx) drawStrokeLine(st.points, 'rgba(94,242,255,.55)', 3, [8, 8]);
+      } else {
+        const [dx, dy] = toPx(st.at);
+        ctx.save();
+        ctx.fillStyle = idx === activeIdx ? 'rgba(94,242,255,.26)' : 'rgba(108,92,231,.14)';
+        ctx.strokeStyle = idx === activeIdx ? '#2ec4b6' : 'rgba(108,92,231,.3)';
+        ctx.lineWidth = idx === activeIdx ? 3 : 2;
+        ctx.beginPath(); ctx.arc(dx, dy, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+    });
+
+    // 3. Stroke yang sudah selesai (hijau zamrud / emas)
+    for (let idx = 0; idx < activeIdx; idx++) {
+      const st = strokes[idx];
+      if (st.kind === 'line') {
+        drawStrokeLine(st.points, doneAll ? '#2ecc71' : '#6c5ce7', 22);
+      } else {
+        const [dx, dy] = toPx(st.at);
+        ctx.save();
+        ctx.fillStyle = doneAll ? '#2ecc71' : '#6c5ce7';
+        ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // 4. Progres stroke aktif yang sudah diikuti anak
+    if (!doneAll && !watching && strokes[activeIdx].kind === 'line' && progressArc > 0) {
+      drawStrokeLine(slicePolyline(polylines[activeIdx], progressArc), '#6c5ce7', 22);
+    }
+
+    // 5. Panduan panah arah, titik awal & penanda akhir pada stroke aktif
+    const pulse = isCalmMode() ? 0.5 : (0.5 + 0.5 * Math.sin(now / 260));
+    if (!doneAll && !watching) {
+      const st = strokes[activeIdx];
+      if (st.kind === 'line') {
+        const poly = polylines[activeIdx];
+        // Panah arah sepanjang garis
+        for (let s = TRACE_CFG.arrowSpacing * 0.7; s < poly.length - 0.06; s += TRACE_CFG.arrowSpacing) {
+          const p = toPx(pointAtArc(poly, s));
+          const p2 = toPx(pointAtArc(poly, Math.min(poly.length, s + 0.02)));
+          const ang = Math.atan2(p2[1] - p[1], p2[0] - p[0]);
+          drawArrowHead(p, ang, s <= progressArc ? '#ffd65a' : '#2ec4b6', 9.5);
+        }
+        // Penanda akhir
+        const pe = toPx(poly.points[poly.points.length - 1]);
+        ctx.save();
+        ctx.strokeStyle = '#ffd65a'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(pe[0], pe[1], 8, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Titik awal / kepala progres berkedip
+        const curPos = toPx(pointAtArc(poly, progressArc));
+        const ringR = (hintLevel >= 1 ? 26 : 19) + pulse * (hintLevel >= 1 ? 10 : 6);
+        ctx.save();
+        ctx.strokeStyle = hintLevel >= 1 ? 'rgba(255,214,90,.95)' : 'rgba(46,196,182,.75)';
+        ctx.lineWidth = hintLevel >= 1 ? 4 : 3;
+        ctx.beginPath(); ctx.arc(curPos[0], curPos[1], ringR, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = hintLevel >= 1 ? '#ffd65a' : '#2ec4b6';
+        ctx.beginPath(); ctx.arc(curPos[0], curPos[1], 11, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else {
+        // Titik yang perlu diketuk
+        const [dx, dy] = toPx(st.at);
+        const ringR = (hintLevel >= 1 ? 28 : 22) + pulse * 8;
+        ctx.save();
+        ctx.strokeStyle = hintLevel >= 1 ? '#ffd65a' : '#2ec4b6';
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(dx, dy, ringR, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 6. Jejak jari melenceng yang otomatis memudar (fingerLine)
+    fadingTrails = fadingTrails.filter(tr => now - tr.endedAt < TRACE_CFG.fadeAfterMs + TRACE_CFG.fadeMs);
+    fadingTrails.forEach(tr => {
+      const age = now - tr.endedAt;
+      const alpha = age <= TRACE_CFG.fadeAfterMs ? 0.25 : 0.25 * (1 - (age - TRACE_CFG.fadeAfterMs) / TRACE_CFG.fadeMs);
+      drawStrokeLine(tr.pts, `rgba(108,92,231,${Math.max(0, alpha).toFixed(3)})`, 14);
+    });
+    if (dragging && activeTrail.length > 1) {
+      drawStrokeLine(activeTrail, 'rgba(108,92,231,.2)', 14);
+    }
+
+    // 7. Animasi demo ("Tonton") stroke demi stroke (disinkronkan dengan clock rAF)
+    if (watching) {
+      if (watchStart === null) watchStart = now;
+      let elapsed = Math.max(0, (now - watchStart) / 1000);
+      let finishedDemo = true;
+      for (let idx = 0; idx < strokes.length; idx++) {
+        const st = strokes[idx];
+        const dur = st.kind === 'dot' ? TRACE_CFG.watchDotMs / 1000 : Math.max(0.7, polylines[idx].length / TRACE_CFG.watchPxPerSec);
+        if (elapsed >= dur) {
+          if (st.kind === 'line') drawStrokeLine(st.points, '#2ec4b6', 22);
+          else {
+            const [dx, dy] = toPx(st.at);
+            ctx.save(); ctx.fillStyle = '#2ec4b6'; ctx.beginPath(); ctx.arc(dx, dy, 15, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          }
+          elapsed -= dur + TRACE_CFG.watchGapMs / 1000;
+        } else {
+          finishedDemo = false;
+          if (elapsed > 0) {
+            if (st.kind === 'line') {
+              const s = (elapsed / dur) * polylines[idx].length;
+              drawStrokeLine(slicePolyline(polylines[idx], s), '#2ec4b6', 22);
+              const tip = toPx(pointAtArc(polylines[idx], s));
+              ctx.save();
+              ctx.strokeStyle = 'rgba(255,214,90,.85)'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.arc(tip[0], tip[1], 19, 0, Math.PI * 2); ctx.stroke();
+              ctx.fillStyle = '#ffd65a';
+              ctx.beginPath(); ctx.arc(tip[0], tip[1], 12, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            } else {
+              const [dx, dy] = toPx(st.at);
+              const r = 6 + (elapsed / dur) * 16;
+              ctx.save(); ctx.fillStyle = '#ffd65a'; ctx.beginPath(); ctx.arc(dx, dy, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            }
+          }
+          break;
+        }
+      }
+      if (finishedDemo) {
+        if (watchHoldUntil === null) watchHoldUntil = now + TRACE_CFG.watchHoldMs;
+        if (now >= watchHoldUntil) {
+          watching = false;
+          watchStart = null;
+          watchHoldUntil = null;
+          lastActionAt = now;
+          updateProgUI();
+          balon('Sekarang giliranmu! Ikuti titik & panahnya.');
+        }
+      }
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function advanceStroke() {
+    activeIdx++;
+    progressArc = 0;
+    hintLevel = 0;
+    triesNoProg = 0;
+    lastActionAt = lastNow || performance.now();
+    sound.tone(660 + activeIdx * 90, { duration: 0.14, type: 'triangle', volume: 0.18 });
+    updateProgUI();
+    if (activeIdx >= strokes.length) {
+      doneAll = true;
+      updateProgUI();
+      sound.correct();
+      sound.speakLetter(slug);
+      pesta();
+      balon(`Hebat! Tulisan ${h.name} selesai!`);
+      advanceTimer = setTimeout(() => { if (c.isConnected) tulis(i, n + 1, modeBebas); }, 1400);
+    }
+  }
+
+  function handleGuidedDown(e) {
+    if (doneAll || watching) return;
+    c.setPointerCapture(e.pointerId);
+    const p = toNorm(e);
+    lastActionAt = performance.now();
+    const st = strokes[activeIdx];
+    if (st.kind === 'dot') {
+      if (Math.hypot(p[0] - st.at[0], p[1] - st.at[1]) <= TRACE_CFG.dotRadius) {
+        advanceStroke();
+      } else {
+        triesNoProg++;
+        fadingTrails.push({ pts: [p, [p[0] + 0.002, p[1]]], endedAt: performance.now() });
+        sound.tone(240, { duration: 0.08, volume: 0.08 });
+      }
+      return;
+    }
+    const startPt = pointAtArc(polylines[activeIdx], progressArc);
+    if (Math.hypot(p[0] - startPt[0], p[1] - startPt[1]) <= TRACE_CFG.startRadius) {
+      dragging = true;
+      dragMadeProgress = false;
+      activeTrail = [];
+    } else {
+      dragging = true;
+      dragMadeProgress = false;
+      activeTrail = [p];
+      triesNoProg++;
+    }
+  }
+
+  function handleGuidedMove(e) {
+    if (!dragging || doneAll || watching) return;
+    const p = toNorm(e);
+    lastActionAt = performance.now();
+    const st = strokes[activeIdx];
+    if (st.kind !== 'line') return;
+    const poly = polylines[activeIdx];
+    let bestS = progressArc, bestD = Infinity;
+    for (let k = 0; k < poly.points.length - 1; k++) {
+      const seg = distToSeg(poly, k, p);
+      if (seg.s >= progressArc - 0.04 && seg.s <= progressArc + TRACE_CFG.lookahead && seg.d < bestD) {
+        bestD = seg.d;
+        bestS = seg.s;
+      }
+    }
+    if (bestD <= TRACE_CFG.corridor && bestS > progressArc) {
+      progressArc = bestS;
+      dragMadeProgress = true;
+      hintLevel = 0;
+      triesNoProg = 0;
+      activeTrail = [];
+      if (progressArc >= poly.length * (1 - TRACE_CFG.endSkip)) {
+        dragging = false;
+        advanceStroke();
+      }
+    } else if (activeTrail.length < 40) {
+      activeTrail.push(p);
+    }
+  }
+
+  function handleGuidedUp() {
+    if (!dragging) return;
+    dragging = false;
+    if (activeTrail.length > 1) fadingTrails.push({ pts: activeTrail, endedAt: performance.now() });
+    activeTrail = [];
+    if (!dragMadeProgress) triesNoProg++;
+    const st = strokes[activeIdx];
+    if (st && st.kind === 'line') {
+      const poly = polylines[activeIdx];
+      if (progressArc >= poly.length * (1 - TRACE_CFG.liftSkip)) advanceStroke();
+    }
+  }
+
+  function resetStroke() {
+    sound.tap();
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    if (modeBebas) {
+      fx.clearRect(0, 0, SIZE, SIZE);
+      showToast('Kanvas dibersihkan!');
+      balon('Kanvas sudah bersih! Yuk tulis lagi.');
+      ensureLoop();
+      return;
+    }
+    activeIdx = 0; progressArc = 0; doneAll = false;
+    watching = false; watchStart = null; watchHoldUntil = null;
+    dragging = false; activeTrail = [];
+    hintLevel = 0; triesNoProg = 0; fadingTrails = [];
+    lastActionAt = lastNow || performance.now();
+    updateProgUI();
+    showToast('Goresan diulang dari awal!');
+    balon('Yuk ulangi lagi dari lingkaran biru!');
+    ensureLoop();
+  }
+
+  if (modeBebas) {
+    const drawFree = (a, b) => {
+      fx.strokeStyle = '#6c5ce7'; fx.lineWidth = 22; fx.lineCap = 'round';
+      fx.beginPath(); fx.moveTo(a[0] * SIZE, a[1] * SIZE); fx.lineTo(b[0] * SIZE, b[1] * SIZE); fx.stroke();
+    };
+    c.onpointerdown = e => { c.setPointerCapture(e.pointerId); freeDown = true; freeLast = toNorm(e); drawFree(freeLast, freeLast); };
+    c.onpointermove = e => { if (freeDown) { const p = toNorm(e); drawFree(freeLast, p); freeLast = p; } };
+    c.onpointerup = c.onpointercancel = () => { freeDown = false; };
+  } else {
+    c.onpointerdown = handleGuidedDown;
+    c.onpointermove = handleGuidedMove;
+    c.onpointerup = c.onpointercancel = handleGuidedUp;
+  }
+
+  const baris = el('div', '', 'grid');
+  if (!modeBebas) baris.append(el('button', '👀 Tonton', 'btn-teal', startWatch));
+  baris.append(el('button', '🧽 Ulangi', 'btn-pill', resetStroke));
+  baris.append(el('button', '🔊', 'btn-pill', () => sound.speakLetter(slug)));
+  baris.append(el('button', modeBebas ? '✏️ Mode Terpandu' : '🎨 Mode Bebas', 'btn-pill', () => {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    if (rafId) cancelAnimationFrame(rafId);
+    tulis(i, n, !modeBebas);
+  }));
+  baris.append(el('button', 'Lewati ➜', 'btn-pill', () => {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    if (rafId) cancelAnimationFrame(rafId);
+    tulis(i, n + 1, modeBebas);
+  }));
+
+  layar(
+    `2. Tulis ${h.name} (${n + 1}/${slugs.length})`,
+    modeBebas ? 'Coret bebas di atas bayangan huruf.' : 'Mulai dari lingkaran biru, ikuti panah, lalu ketuk titiknya!',
+    [progWrap, c, baris],
+    { chip: PL[i][0] }
+  );
+  updateProgUI();
+  rafId = requestAnimationFrame(renderFrame);
+}
+
+/* ======================== LANGKAH 3: PASANGKAN (MEMORY MATCH) ======================== */
+function pasang(i) {
+  const slugs = planetSlugs(state.order, i);
+  const isi = shuffle(slugs.flatMap(slug => {
+    const h = LETTER_MAP[slug];
+    return [[slug, h.glyph, 'huruf ar'], [slug, h.name, 'huruf nama']];
+  }));
+  const g = el('div', '', 'grid');
+  let buka = [], jadi = 0;
+  isi.forEach(([slug, teks, kelas]) => {
+    const k = el('button', '?', 'huruf tutup', () => {
+      if (buka.length === 2 || k.textContent !== '?') return;
+      k.textContent = teks; k.className = kelas; buka.push({ k, slug }); sound.tone(520, { duration: 0.09 });
+      if (buka.length < 2) return;
+      const [a, b] = buka;
+      if (a.slug === b.slug) {
+        a.k.classList.add('benar'); b.k.classList.add('benar'); buka = [];
+        sound.speakLetter(slug);
+        balon('Cocok! Itu ' + LETTER_MAP[slug].name + '.');
+        if (++jadi === slugs.length) { pesta(); setTimeout(() => mulaiKuisPlanet(i), 1500); }
+      } else {
+        setTimeout(() => {
+          [a, b].forEach(v => { v.k.textContent = '?'; v.k.className = 'huruf tutup'; });
+          buka = [];
+        }, 900);
+      }
+    });
+    g.append(k);
+  });
+  layar('3. Pasangkan', `Cocokkan ${slugs.length} huruf dengan namanya.`, [g], { chip: PL[i][0] });
+}
+
+/* ======================== LANGKAH 4: KUIS CERDAS (PLANNER) ======================== */
+function mulaiKuisPlanet(i) {
+  const pd = planetData(state.order, i);
+  const planner = createRoundPlanner({
+    newPool: pd.slugs,
+    reviewPool: slugsBefore(state.order, i),
+    allPool: slugsUpTo(state.order, i),
+    missionType: pd.type,
+    totalRounds: GAME_SETTINGS.quizRounds,
+    strengths: state.letters,
+  });
+  jalankanKuis({
+    judul: '4. Terbang ke ' + PL[i][0],
+    chip: `${PL[i][0]} · ${MISSION_LABELS[pd.type]}`,
+    planner,
+    tujuanIkon: '🪐',
+    onFinish: res => {
+      const nilai = res.accuracy;
+      teka(i, () => {
+        if (state.tier === 'kapten') {
+          sortirSambung(i, s1 => misiHarakat(i, s2 => selesai(i, (nilai + s1 + s2) / 3, res.levels)));
+        } else {
+          selesai(i, nilai, res.levels);
+        }
+      });
+    },
+  });
+}
+
+function misiUlasan(pool) {
+  const usable = pool.length >= 4 ? pool : ALL_SLUGS.slice(0, 8);
+  const planner = createRoundPlanner({
+    newPool: [],
+    reviewPool: usable,
+    allPool: usable,
+    missionType: 'listen-first',
+    totalRounds: GAME_SETTINGS.reviewRounds,
+    strengths: state.letters,
+  });
+  jalankanKuis({
+    judul: '🌌 Misi Ulasan Huruf',
+    chip: 'Prioritas huruf lemah',
+    planner,
+    tujuanIkon: '🌟',
+    onFinish: res => {
+      Object.entries(res.levels).forEach(([slug, val]) => { state.letters[slug] = val; });
+      saveState();
+      pesta();
+      sound.finish();
+      const pct = Math.round(res.accuracy * 100);
+      const panel = el('div', '', 'panel');
+      const stats = el('div', '', 'stats-row');
+      [[`${res.firstTryCorrect}/${res.questions}`, 'Benar pertama kali'], [`${pct}%`, 'Ketepatan'], [`${learnedLetters().length}/29`, 'Huruf dikuasai']].forEach(([v, l]) => {
+        const sp = el('div', '', 'stat-pill'); sp.append(el('strong', v), el('span', l)); stats.append(sp);
+      });
+      panel.append(stats);
+      layar('🎉 Ulasan Selesai!', 'Alhamdulillah, ingatan huruf hijaiyahmu makin kuat!', [
+        panel,
+        el('div', '', 'grid'),
+      ], { cheer: true });
+      const act = app.querySelector('.grid');
+      act.append(el('button', '🔁 Ulas Lagi', '', () => misiUlasan(usable)), el('button', '🌟 Galaksi Huruf', 'btn-teal', galaksiHuruf), el('button', '🏠 Peta', 'btn-pill', beranda));
+    },
+  });
+}
+
+function jalankanKuis({ judul, chip, planner, tujuanIkon, onFinish }) {
+  let streak = 0;
+  function tampilRonde() {
+    clearTimers();
+    if (!planner.hasNext()) return onFinish(planner.result());
+    const round = planner.next();
+    const target = LETTER_MAP[round.target];
+    let misses = 0, firstTry = true, locked = true, revealed = false;
+
+    const hud = el('div', '', 'hud-flight');
+    const prog = el('div', '', 'progress-bar');
+    const fill = el('div', '', 'progress-fill');
+    fill.style.width = Math.round(((round.number - 1) / Math.max(1, planner.total)) * 100) + '%';
+    prog.append(fill);
+
+    const jalur = el('div', '', 'lintasan');
+    const roket = el('span', '🚀'), tujuan = el('span', tujuanIkon);
+    tujuan.style.left = '100%';
+    roket.style.left = Math.round(((round.number - 1) / Math.max(1, planner.total)) * 100) + '%';
+    jalur.append(roket, tujuan);
+    hud.append(prog, jalur);
+
+    const g = el('div', '', 'grid'); g.dir = 'rtl';
+    const cardMap = new Map();
+
+    const applyGlow = () => {
+      if (revealed || misses >= GAME_SETTINGS.glowAfterMisses) {
+        const c = cardMap.get(round.target);
+        if (c && !c.classList.contains('benar')) c.classList.add('glow');
+      }
+    };
+
+    round.choices.forEach(slug => {
+      const h = LETTER_MAP[slug];
+      const cls = 'huruf ar' + (lessonMode ? ' huruf-lesson' : '');
+      const k = el('button', h.glyph, cls, () => {
+        if (locked) return;
+        clearTimeout(listenTimer);
+        if (slug === round.target) {
+          locked = true;
+          streak = firstTry ? streak + 1 : 0;
+          k.classList.remove('glow');
+          k.classList.add('benar');
+          sound.correct();
+          sound.speakLetter(slug);
+          roket.style.left = Math.round((round.number / Math.max(1, planner.total)) * 100) + '%';
+          let pesan = `Benar! Itu huruf ${h.name}.`;
+          if (streak >= GAME_SETTINGS.praise.runAt) pesan = `🔥 ${streak} benar berturut-turut! ${PRAISE_LINES[0]}`;
+          else if (streak > 0 && streak % GAME_SETTINGS.praise.every === 0) pesan = PRAISE_LINES[Math.floor(Math.random() * PRAISE_LINES.length)];
+          balon(pesan);
+          const rb = app.querySelector('.robot'); if (rb) rb.classList.add('sorak');
+          planner.record(firstTry);
+          nextRoundTimer = setTimeout(() => { if (g.isConnected) tampilRonde(); }, GAME_SETTINGS.nextRoundDelayMs);
+        } else {
+          misses++;
+          firstTry = false;
+          streak = 0;
+          k.classList.add('salah');
+          k.disabled = true;
+          sound.wrong();
+          balon(`Belum tepat — itu ${h.name}. Cari ${target.name}: ${target.tip}`);
+          sound.speakId(`Itu huruf ${h.name}. Ayo coba lagi.`);
+          applyGlow();
+        }
+      });
+      cardMap.set(slug, k);
+      g.append(k);
+    });
+
+    const controls = el('div', '', 'grid');
+    controls.append(el('button', `🔊 Dengar Lagi${round.retry ? ' (Ulang)' : ''}`, 'btn-pill', () => sound.speakFindPrompt(round.target)));
+    if (lessonMode) {
+      controls.append(el('button', '🔁 Putar Huruf', 'btn-teal', () => sound.speakLetter(round.target)));
+      controls.append(el('button', '👀 Tampilkan Jawaban', 'btn-purple', () => {
+        revealed = true;
+        applyGlow();
+        balon(`Ini huruf ${target.name} (${target.glyph}) — ${target.tip}`);
+      }));
+    }
+
+    layar(judul, `Cari huruf ${target.name}${round.retry ? ' (kita ulang ya!)' : ''}`, [hud, g, controls], {
+      chip: `${chip} · ${round.number}/${planner.total}`,
+    });
+
+    sound.speakFindPrompt(round.target);
+    setTimeout(() => { locked = false; }, GAME_SETTINGS.newRoundTapGuardMs);
+    if (!lessonMode) {
+      listenTimer = setTimeout(() => {
+        if (g.isConnected && !locked) sound.speakFindPrompt(round.target);
+      }, GAME_SETTINGS.listenAgainAfterMs);
+    }
+  }
+  tampilRonde();
+}
+
+/* ======================== TEKA-TEKI PLANET ======================== */
+function teka(i, terus) {
+  const g = el('div', '', 'grid');
+  const opsi = shuffle([i, ...shuffle([0, 1, 2, 3, 4, 5, 6].filter(x => x !== i)).slice(0, 2)]);
+  opsi.forEach(x => {
+    const k = el('button', PL[x][0], '', () => {
+      if (x === i) {
+        k.classList.add('benar');
+        sound.correct();
+        balon('Betul, ' + PL[i][0] + '!');
+        g.style.pointerEvents = 'none';
+        setTimeout(() => { if (g.isConnected) terus(); }, 1250);
+      } else {
+        k.classList.add('salah');
+        k.disabled = true;
+        sound.wrong();
+        balon('Itu ' + PL[x][0] + '. Coba lagi!');
+      }
+    });
+    g.append(k);
+  });
+  layar('🔭 Teka-teki Planet', PL[i][4], [g], { chip: PL[i][0] });
+}
+
+/* ======================== KAPTEN 1: BISA DISAMBUNG VS TIDAK ======================== */
+function sortirSambung(i, terus) {
+  const ada = slugsUpTo(state.order, i);
+  const putusList = ada.filter(s => TIDAK_SAMBUNG.includes(LETTER_MAP[s].glyph));
+  const sambungList = ada.filter(s => !TIDAK_SAMBUNG.includes(LETTER_MAP[s].glyph));
+  const soal = shuffle([
+    ...shuffle(putusList).slice(0, 2),
+    ...shuffle(sambungList).slice(0, 2),
+  ]);
+  if (soal.length === 0) return terus(1);
+  let n = 0, tepat = 0;
+
+  function tanya() {
+    if (n === soal.length) return terus(tepat / soal.length);
+    const slug = soal[n];
+    const h = LETTER_MAP[slug];
+    const putus = TIDAK_SAMBUNG.includes(h.glyph);
+    const contoh = h.glyph === 'ء'
+      ? 'Hamzah berdiri sendiri'
+      : putus
+        ? `${h.glyph} + ب = ${h.glyph}ب (lepas di kiri)`
+        : `${h.glyph} + م = ${h.glyph}م (tersambung)`;
+    const g = el('div', '', 'grid');
+    let pertama = true, usai = false;
+
+    [
+      [false, '🔗 Bisa Disambung'],
+      [true, '🛰️ Tidak Bisa Disambung'],
+    ].forEach(([isPutus, label]) => {
+      const k = el('button', label, isPutus ? 'btn-purple' : 'btn-teal', () => {
+        if (usai) return;
+        if (isPutus === putus) {
+          usai = true;
+          if (pertama) tepat++;
+          k.classList.add('benar');
+          sound.correct();
+          balon(`Betul! ${h.name}: ${contoh}.`);
+          setTimeout(() => { if (g.isConnected) { n++; tanya(); } }, 1700);
+        } else {
+          pertama = false;
+          k.classList.add('salah');
+          k.disabled = true;
+          sound.wrong();
+          balon('Belum tepat. Coba pilihan satunya!');
+        }
+      });
+      g.append(k);
+    });
+    const kartu = el('button', h.glyph, 'huruf besar ar', () => sound.speakLetter(slug));
+    layar(
+      `⛽ Isi Bahan Bakar (${n + 1}/${soal.length})`,
+      'Apakah huruf ini bisa disambung ke kiri saat dirangkai dengan huruf lain?',
+      [kartu, g],
+      { chip: 'Kapten · Sambung Huruf' }
+    );
+  }
+  tanya();
+}
+
+/* ======================== KAPTEN 2: MISI HARAKAT (A / I / U) ======================== */
+function misiHarakat(i, terus) {
+  const ada = shuffle(slugsUpTo(state.order, i)).slice(0, 4);
+  if (ada.length === 0) return terus(1);
+  let n = 0, tepat = 0;
+
+  function tanya() {
+    if (n === ada.length) return terus(tepat / ada.length);
+    const slug = ada[n];
+    const h = LETTER_MAP[slug];
+    const har = HARAKAT_DEFS[Math.floor(Math.random() * HARAKAT_DEFS.length)];
+    const silabel = SYLLABLES[slug] || [h.name, h.name, h.name];
+    const benar = silabel[har.idx];
+    const tampilan = h.glyph + har.mark;
+    const g = el('div', '', 'grid');
+    let pertama = true, usai = false;
+
+    shuffle([0, 1, 2]).forEach(idx => {
+      const label = silabel[idx];
+      const k = el('button', label, 'nama', () => {
+        if (usai) return;
+        if (idx === har.idx) {
+          usai = true;
+          if (pertama) tepat++;
+          k.classList.add('benar');
+          sound.correct();
+          sound.speakId(benar.replace('‘', '').replace('Ḥ', 'H'));
+          balon(`Hebat! ${tampilan} dibaca "${benar}" (${har.name}: ${har.desc}).`);
+          setTimeout(() => { if (g.isConnected) { n++; tanya(); } }, 1700);
+        } else {
+          pertama = false;
+          k.classList.add('salah');
+          k.disabled = true;
+          sound.wrong();
+          balon(`Belum tepat — perhatikan tanda ${har.name}: ${har.desc}.`);
+        }
+      });
+      g.append(k);
+    });
+
+    const kartu = el('button', tampilan, 'huruf besar ar', () => sound.speakId(benar.replace('‘', '').replace('Ḥ', 'H')));
+    layar(
+      `🚀 Misi Harakat (${n + 1}/${ada.length})`,
+      'Perhatikan tanda harakatnya (Fathah = A, Kasrah = I, Dhammah = U). Bagaimana dibacanya?',
+      [kartu, g],
+      { chip: 'Kapten · Harakat' }
+    );
+  }
+  tanya();
+}
+
+/* ======================== MENDARAT / SELESAI PLANET ======================== */
+function selesai(i, nilai, levels) {
+  const s = nilai >= GAME_SETTINGS.stars.three ? 3 : nilai >= GAME_SETTINGS.stars.two ? 2 : 1;
+  if (!lessonMode) {
+    const prev = getPlanetStars(state.order, i);
+    state.stars[state.order][i] = Math.max(prev, s);
+    if (levels) {
+      Object.entries(levels).forEach(([slug, val]) => {
+        if (ALL_SLUGS.includes(slug)) state.letters[slug] = Math.max(1, Math.min(5, Math.round(val)));
+      });
+    }
+    saveState();
+  }
+  pesta();
+  sound.finish();
+  const pesan = FINISH_LINES[Math.floor(Math.random() * FINISH_LINES.length)];
+  sound.speakId(pesan);
+
+  const panel = el('div', '', 'panel');
+  const stats = el('div', '', 'stats-row');
+  [[`${Math.round(nilai * 100)}%`, 'Ketepatan'], [`${learnedLetters().length}/29`, 'Huruf dikuasai'], [ORDER_NAMES[state.order], 'Urutan aktif']].forEach(([v, l]) => {
+    const sp = el('div', '', 'stat-pill'); sp.append(el('strong', v), el('span', l)); stats.append(sp);
+  });
+  panel.append(stats);
+
+  const aksi = el('div', '', 'grid');
+  aksi.append(el('button', 'Ulangi Planet', 'btn-pill', () => kenal(i)));
+  aksi.append(el('button', '🌟 Galaksi', 'btn-teal', galaksiHuruf));
+  aksi.append(el('button', i === 6 ? 'Lihat Peta' : 'Planet Berikutnya ➜', '', i === 6 ? beranda : () => tiba(i + 1)));
+
+  layar('Mendarat! ' + '★'.repeat(s) + '☆'.repeat(3 - s), i === 6 ? 'Alhamdulillah, semua planet sudah kamu jelajahi!' : pesan, [panel, aksi], {
+    cheer: true,
+    chip: PL[i][0],
+  });
+}
+
+/* ======================== POJOK ORANG TUA & GURU ======================== */
+function tutupDialog() {
+  dialogRoot.hidden = true;
+  dialogRoot.innerHTML = '';
+}
+
+function bukaGerbangOrangTua() {
+  const a = 3 + Math.floor(Math.random() * 6);
+  const b = 2 + Math.floor(Math.random() * 5);
+  const ans = a + b;
+  dialogRoot.hidden = false;
+  dialogRoot.innerHTML = `
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="modal-head">
+        <h2 id="gate-title">🔒 Pojok Orang Tua</h2>
+        <button class="btn-pill btn-icon" id="gate-close" aria-label="Tutup">✕</button>
+      </div>
+      <p>Jawab soal singkat ini untuk membuka pengaturan orang tua / guru:</p>
+      <p style="font-size:28px;font-weight:900;text-align:center;color:var(--gold);margin:12px 0">${a} + ${b} = ?</p>
+      <input class="field-input" id="gate-input" type="number" inputmode="numeric" placeholder="Tulis jawabannya..." />
+      <div id="gate-err" class="alert-note" hidden>Jawaban belum tepat, silakan coba lagi.</div>
+      <div class="row-inline" style="justify-content:flex-end;margin-top:12px">
+        <button id="gate-submit">Masuk</button>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById('gate-input');
+  input.focus();
+  const cek = () => {
+    if (Number(input.value) === ans) { sound.tap(); bukaPengaturanOrangTua(); }
+    else { document.getElementById('gate-err').hidden = false; input.select(); }
+  };
+  document.getElementById('gate-close').onclick = tutupDialog;
+  document.getElementById('gate-submit').onclick = cek;
+  input.onkeydown = e => { if (e.key === 'Enter') cek(); };
+}
+
+function bukaPengaturanOrangTua() {
+  const vols = state.settings.volumes;
+  dialogRoot.hidden = false;
+  dialogRoot.innerHTML = `
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="corner-title">
+      <div class="modal-head">
+        <h2 id="corner-title">⚙️ Pengaturan & Guru</h2>
+        <button class="btn-pill btn-icon" id="corner-close" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="section-block" style="border-top:0;margin-top:0;padding-top:2px">
+        <h3>Urutan Huruf</h3>
+        <p>${ORDER_DESCRIPTIONS[state.order]}</p>
+        <div class="choice-row">
+          <button class="toggle-pill ${state.order === 'alphabet' ? 'aktif' : ''}" id="ord-alpha">Urutan Alfabet</button>
+          <button class="toggle-pill ${state.order === 'book' ? 'aktif' : ''}" id="ord-book">Urutan Bertahap</button>
+        </div>
+        <p style="margin-top:6px;font-size:12px">Bintang planet tersimpan terpisah untuk tiap urutan; penguasaan huruf berlaku bersama.</p>
+      </div>
+
+      <div class="section-block">
+        <h3>Pengatur Volume</h3>
+        <div class="slider-row">
+          <span>Suara Panduan</span>
+          <input type="range" min="0" max="100" value="${Math.round(vols.voice * 100)}" id="vol-voice" />
+          <span id="vol-voice-val">${Math.round(vols.voice * 100)}%</span>
+        </div>
+        <div class="slider-row">
+          <span>Efek Suara</span>
+          <input type="range" min="0" max="100" value="${Math.round(vols.effects * 100)}" id="vol-effects" />
+          <span id="vol-effects-val">${Math.round(vols.effects * 100)}%</span>
+        </div>
+        <div class="slider-row">
+          <span>Suara Antariksa</span>
+          <input type="range" min="0" max="100" value="${Math.round(vols.ambience * 100)}" id="vol-ambience" />
+          <span id="vol-ambience-val">${Math.round(vols.ambience * 100)}%</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Gerakan Tenang</h3>
+        <div class="choice-row">
+          <button class="toggle-pill ${state.settings.calm === null ? 'aktif' : ''}" data-calm="auto">Ikuti Perangkat</button>
+          <button class="toggle-pill ${state.settings.calm === true ? 'aktif' : ''}" data-calm="on">Aktif</button>
+          <button class="toggle-pill ${state.settings.calm === false ? 'aktif' : ''}" data-calm="off">Nonaktif</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Mode Mengajar (Guru)</h3>
+        <p>Huruf lebih besar, tanpa animasi gerak, ada tombol Putar Huruf & Tampilkan Jawaban, serta tidak menyimpan progres.</p>
+        <button class="toggle-pill ${lessonMode ? 'aktif' : ''}" id="toggle-lesson">
+          ${lessonMode ? '✓ Mode Mengajar Aktif' : 'Aktifkan Mode Mengajar'}
+        </button>
+      </div>
+
+      <div class="section-block">
+        <h3>Buka Semua Planet</h3>
+        <p>Izinkan loncat ke planet mana saja tanpa menunggu bintang planet sebelumnya.</p>
+        <button class="toggle-pill ${state.unlockedAll ? 'aktif' : ''}" id="toggle-unlock">
+          ${state.unlockedAll ? '✓ Semua Planet Terbuka' : 'Buka Semua Planet'}
+        </button>
+      </div>
+
+      <div class="section-block">
+        <h3>Muat Kode Cadangan</h3>
+        <div class="row-inline">
+          <input class="field-input" id="import-code" placeholder="Tempel kode RH1-..." />
+          <button class="btn-teal" id="btn-import">Muat</button>
+        </div>
+        <div id="import-msg" class="alert-note" hidden></div>
+      </div>
+
+      <div class="section-block">
+        <h3>Mulai Ulang</h3>
+        <button class="btn-danger" id="btn-reset">🗑 Hapus Semua Progres</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('corner-close').onclick = () => { tutupDialog(); lastViewFn(); };
+  document.getElementById('ord-alpha').onclick = () => { state.order = 'alphabet'; saveState(); applyCalmClass(); bukaPengaturanOrangTua(); };
+  document.getElementById('ord-book').onclick = () => { state.order = 'book'; saveState(); applyCalmClass(); bukaPengaturanOrangTua(); };
+
+  [['voice', 'vol-voice'], ['effects', 'vol-effects'], ['ambience', 'vol-ambience']].forEach(([key, id]) => {
+    const inp = document.getElementById(id);
+    const val = document.getElementById(id + '-val');
+    inp.oninput = () => {
+      val.textContent = inp.value + '%';
+      state.settings.volumes[key] = Number(inp.value) / 100;
+      sound.setVolumes(state.settings.volumes);
+      saveState();
+    };
+  });
+
+  dialogRoot.querySelectorAll('[data-calm]').forEach(btn => {
+    btn.onclick = () => {
+      state.settings.calm = btn.dataset.calm === 'on' ? true : btn.dataset.calm === 'off' ? false : null;
+      saveState(); applyCalmClass(); bukaPengaturanOrangTua();
+    };
+  });
+
+  document.getElementById('toggle-lesson').onclick = () => { lessonMode = !lessonMode; applyCalmClass(); bukaPengaturanOrangTua(); };
+  document.getElementById('toggle-unlock').onclick = () => { state.unlockedAll = !state.unlockedAll; saveState(); bukaPengaturanOrangTua(); };
+
+  document.getElementById('btn-import').onclick = () => {
+    const msg = document.getElementById('import-msg');
+    const decoded = decodeBackupCode(document.getElementById('import-code').value);
+    if (!decoded) { msg.hidden = false; msg.textContent = 'Kode cadangan tidak valid. Pastikan diawali RH1-.'; return; }
+    state.stars = decoded.stars;
+    state.bunga = decoded.bunga;
+    state.letters = decoded.letters;
+    saveState();
+    msg.hidden = false; msg.textContent = 'Progres berhasil dipulihkan!';
+    showToast('Progres berhasil dipulihkan!');
+  };
+
+  document.getElementById('btn-reset').onclick = () => {
+    if (confirm('Hapus semua bintang dan progres huruf di perangkat ini?')) {
+      state = defaultState();
+      saveState();
+      showToast('Progres telah dihapus.');
+      bukaPengaturanOrangTua();
+    }
+  };
+}
+
+/* ======================== MULAI ======================== */
+applyCalmClass();
+beranda();
+})();
+</script>
+</body>
+</html>
